@@ -1,0 +1,27 @@
+# LosPerrisExtras · Seasons (settings/seasons.yml)
+# Seasons with their own ranking, prizes and hall of fame.
+# Read only when modules.seasons: true in plugins/LosPerrisExtras/config.yml. Apply changes: /lpa reload
+# Guide: {{DOCS_URL}}/en/GUIDE.md#seasons
+
+# monthly, weekly, <N>d (e.g. 90d) or manual (only with /lpa season end or from the web)
+schedule: "monthly"
+# Name of each season; {number} = season number
+name-format: "Season {number}"
+# Stats ranked per season (same keys as stats in the periods section)
+stats:
+  - "player_kills"
+  - "mob_kills"
+  - "play_time"
+  - "blocks_broken"
+  - "ores_mined"
+# How often the ranking is recalculated (minimum 10s)
+update-interval: "60s"
+# Seasons kept in the hall of fame
+hall-of-fame-keep: 50
+announce:
+  top: 3
+  in-game: true
+  # Needs the discord-webhook module
+  discord: true
+# Rewards per rank in EACH stat (like rewards in the periods section).
+rewards: {}

@@ -1,0 +1,54 @@
+# LosPerrisExtras · Eventos (settings/events.yml)
+# Competiciones cortas con ranking en vivo y bossbar.
+# Se lee solo si modules.events: true en plugins/LosPerrisExtras/config.yml. Aplicar cambios: /lpa reload
+# Guía: {{DOCS_URL}}/es/GUIA.md#events
+
+# Un evento es una competición corta ("más bloques rotos en
+# 1 hora"): /lpa event start <preset|estadística> [duración] [nombre], o desde la web.
+# Ranking en vivo en la web, el scoreboard (scoreboard.event-lines) y una bossbar.
+# Sin evento en curso no consume nada.
+
+# Segundos entre actualizaciones del ranking (mínimo 1)
+update-interval: 5
+
+bossbar: true
+
+# PINK, BLUE, RED, GREEN, YELLOW, PURPLE o WHITE
+bossbar-color: "YELLOW"
+
+# Duración máxima permitida
+max-duration: "7d"
+
+# Eventos terminados que se guardan
+history-keep: 20
+
+announce:
+  top: 3
+  in-game: true
+  # Necesita el módulo discord-webhook
+  discord: true
+
+# Premios por puesto si el preset no define los suyos. Comandos de consola; %player% = ganador.
+rewards: {}
+
+# Eventos preparados. name: texto o {es: ..., en: ...}; duration: 30m, 1h, 2h30m, 1d...
+presets:
+  mineria:
+    stat: "blocks_broken"
+    duration: "1h"
+    name:
+      es: "Fiebre minera"
+      en: "Mining rush"
+    rewards:
+      "1":
+        - "give %player% diamond 5"
+      "2":
+        - "give %player% diamond 3"
+      "3":
+        - "give %player% diamond 1"
+  cazadores:
+    stat: "mob_kills"
+    duration: "30m"
+    name:
+      es: "Cazadores"
+      en: "Hunters"

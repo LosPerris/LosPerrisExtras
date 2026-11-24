@@ -1,0 +1,27 @@
+# LosPerrisExtras · Temporadas (settings/seasons.yml)
+# Temporadas con ranking propio, premios y salón de la fama.
+# Se lee solo si modules.seasons: true en plugins/LosPerrisExtras/config.yml. Aplicar cambios: /lpa reload
+# Guía: {{DOCS_URL}}/es/GUIA.md#seasons
+
+# monthly, weekly, <N>d (p. ej. 90d) o manual (solo con /lpa season end o desde la web)
+schedule: "monthly"
+# Nombre de cada temporada; {number} = número de temporada
+name-format: "Temporada {number}"
+# Estadísticas con ranking de temporada (mismas claves que stats de la sección periods)
+stats:
+  - "player_kills"
+  - "mob_kills"
+  - "play_time"
+  - "blocks_broken"
+  - "ores_mined"
+# Cada cuánto se recalcula el ranking (mínimo 10s)
+update-interval: "60s"
+# Temporadas que se guardan en el salón de la fama
+hall-of-fame-keep: 50
+announce:
+  top: 3
+  in-game: true
+  # Necesita el módulo discord-webhook
+  discord: true
+# Recompensas por puesto en CADA estadística (como rewards de la sección periods).
+rewards: {}

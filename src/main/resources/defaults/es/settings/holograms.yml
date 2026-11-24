@@ -1,0 +1,11 @@
+# LosPerrisExtras · Hologramas (settings/holograms.yml)
+# Hologramas de ranking (DecentHolograms o FancyHolograms).
+# Se lee solo si modules.holograms: true en plugins/LosPerrisExtras/config.yml. Aplicar cambios: /lpa reload
+# Guía: {{DOCS_URL}}/es/GUIA.md#holograms
+
+# auto, decentholograms, fancyholograms o none
+provider: "auto"
+# Filas por defecto (1-15)
+default-size: 10
+# Cada cuánto se actualizan (mínimo 5s). Solo se envían las líneas que cambian.
+update-interval: "10s"

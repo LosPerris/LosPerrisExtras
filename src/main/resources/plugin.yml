@@ -1,0 +1,65 @@
+name: LosPerrisExtras
+version: ${project.version}
+main: me.gordi.losperrisextras.LosPerrisExtras
+api-version: 1.20
+description: "Addon de LosPerrisStatsAPI: misiones, evolución, títulos, rachas, temporadas, eventos, hologramas, moderación, alertas, portales y calendario"
+authors: [ponss]
+website: https://losperris.site
+depend: [LosPerrisStatsAPI]
+softdepend: [DecentHolograms, FancyHolograms, LuckPerms]
+# Los comandos son de /lpa (LosPerrisStatsAPI). /lpx queda como alias temporal de /lpa.
+# Commands live under /lpa; /lpx is a temporary alias of /lpa.
+commands:
+  losperrisextras:
+    description: Alias temporal de /lpa / Temporary alias of /lpa
+    aliases: [lpx]
+
+# Al arrancar, estos permisos se añaden como hijos de losperris.admin (el permiso de admin del núcleo).
+# On start these become children of losperris.admin (the core admin permission).
+permissions:
+  losperris.extras.admin:
+    description: Todos los permisos de LosPerrisExtras / Every LosPerrisExtras admin permission
+    default: op
+    children:
+      losperris.seasons.admin: true
+      losperris.events.admin: true
+      losperris.titles.admin: true
+      losperris.holograms.admin: true
+      losperris.moderation: true
+      losperris.alerts.notify: true
+      losperris.evolution.admin: true
+      losperris.portal.admin: true
+      losperris.calendar.admin: true
+  losperris.seasons.admin:
+    description: /lpa season end|rename
+    default: op
+  losperris.events.admin:
+    description: /lpa event start|stop|cancel
+    default: op
+  losperris.titles.admin:
+    description: /lpa title give|take
+    default: op
+  losperris.holograms.admin:
+    description: /lpa holo
+    default: op
+  losperris.moderation:
+    description: /lpa mod y avisos de sanciones / and sanction notices
+    default: op
+  losperris.alerts.notify:
+    description: Recibir alertas de rendimiento / Receive performance alerts
+    default: op
+  losperris.evolution.admin:
+    description: /lpa evolucion <jugador>|set|reset
+    default: op
+  losperris.portal.admin:
+    description: /lpa portal
+    default: op
+  losperris.calendar.admin:
+    description: /lpa calendar
+    default: op
+  losperris.extras.portal.bypass:
+    description: Atraviesa portales aunque estén cerrados / Bypass closed portals
+    default: op
+  losperris.title.staff:
+    description: Da el título "Staff" de titles.yml (ejemplo de título por permiso) / Grants the example "Staff" title
+    default: false

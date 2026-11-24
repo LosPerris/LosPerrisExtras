@@ -1,0 +1,27 @@
+# LosPerrisExtras · Portales (settings/portal.yml)
+# Activa o bloquea Nether / End / retorno al Overworld. Bypass por permiso (LuckPerms).
+# Activar: modules.portal: true · /lpa portal status|nether on|end off …
+# Guía: {{DOCS_URL}}/es/GUIA.md#portal
+
+nether:
+  enabled: true
+  deny-message: "&cEl Nether está cerrado."
+  bypass-permission: "losperris.extras.portal.nether"
+
+end:
+  enabled: true
+  deny-message: "&cEl End está cerrado."
+  bypass-permission: "losperris.extras.portal.end"
+
+overworld-from-nether:
+  enabled: true
+  deny-message: "&cNo puede volver al Overworld desde el Nether ahora."
+  bypass-permission: "losperris.extras.portal.overworld"
+
+overworld-from-end:
+  enabled: true
+  deny-message: "&cNo puede volver al Overworld desde el End ahora."
+  bypass-permission: "losperris.extras.portal.overworld"
+
+# Vacío = todos los mundos. Si lista nombres, solo aplica ahí.
+worlds: []

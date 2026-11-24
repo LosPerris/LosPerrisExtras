@@ -1,0 +1,93 @@
+# Changelog
+
+Español: [REGISTRO_DE_CAMBIOS.md](REGISTRO_DE_CAMBIOS.md)
+
+## 1.4 — portal, calendar, generic evolution defaults
+
+### Changes
+- New `portal` module (off by default): toggle Nether / End / return-to-Overworld portals; bypass permissions work with
+  LuckPerms (`losperris.extras.portal.*`, `losperris.extras.portal.bypass`). `/lpa portal …`
+- New `calendar` module (off by default): timed entries with chat/Discord message + console commands.
+  `/lpa calendar list|run|reload`
+- Default `evolution` ranks are generic vanilla (novice → legend, track `ranks`), not dinosaurs / third-party items.
+- Requires LosPerrisStatsAPI **1.6+**. Docs under https://github.com/LosPerris/LosPerrisExtras
+
+### Behavior changes
+- Fresh installs get generic evolution ranks. Existing `settings/evolution.yml` on disk is not overwritten.
+
+### Automatic migration
+- `portal` / `calendar` switches added off in the core `config.yml` when the addon registers.
+
+## 1.3 — evolution
+
+### Changes
+- New `evolution` module (off by default): players climb ranks (by default dinosaurs, from `velociraptor` to
+  `spinosaurus`) by meeting each rank's requirements, one rank at a time. Requirements use the quest syntax
+  (`objectives:` with `stat:` / `event:`) and count lifetime totals (blocks broken use the core `blocks_broken` stat).
+- Each rank gives its rewards only once (the highest rewarded rank is stored per player) and, with LuckPerms, moves the
+  player on the `dinosaurios` track with a configurable console command (`parent settrack` by default). Without
+  LuckPerms ranks and rewards still work and the console says so.
+- Checked on join and when a stat changes; stats with no change event (hours, distance...) every `check-seconds`, only
+  if a rank uses them.
+- `/lpa evolucion` (aliases `evolution`, `evo`, `ranks` lists them), `/lpa evolucion <player>|set|reset` with
+  `losperris.evolution.admin`, a `/lpa menu` page, `/api/evolution`, an `evolution` field on the profile and the
+  `evolution_*` placeholders (`%losperrisapi_evolution_rank%` for TAB). The core 1.5.1 web profile shows it as a card.
+- Quests and evolution share the `event:` listeners (`QuestEvents`).
+
+### Behavior changes
+- None for existing modules.
+
+### Automatic migration
+- None. The `evolution` switch is added to the core `config.yml`, off.
+
+## 1.2
+
+### Changes
+- Requires LosPerrisStatsAPI 1.5 or newer; with an older core it does not start and says so in the console.
+- All its commands live in `/lpa` (`/lpa quests`, `/lpa title`, `/lpa season`, `/lpa event`, `/lpa holo`, `/lpa mod`),
+  with `/lpa help` help and tab completion. `/lpx` stays as a temporary alias.
+- Its modules are managed with `/lpa modules`, the dashboard and `/lpa reload`, like the core ones.
+- Its switches live in the core `config.yml`, in the `# ===== LosPerrisExtras =====` group. Each module's settings
+  stay in `plugins/LosPerrisExtras/settings/`.
+- Moderation: unban uses the profile ban list (no deprecated API).
+
+### Behavior changes
+- `/lpx help`, `/lpx modules`, `/lpx reload` and `/lpx version` are now the `/lpa` ones.
+- Its `config.yml` no longer has switches (config-version 2): only a note pointing to the core one.
+
+### Automatic migration
+- On first start it moves its `modules.<id>` (from its `config.yml` or `import.yml`) into the core `config.yml` with
+  the same value, without changing ones already there, and rewrites its `config.yml` with a line listing what moved.
+
+## 1.1
+
+### Changes
+- Quests with several objectives: `objectives:` list in `settings/quests.yml`, each entry `{objective: "...", amount: N}`. The quest completes when all are met and the rewards are given once.
+- Progress is tracked per objective. The menu, `/lpx quests` and `/api/quests` (and the profile) show each objective and the overall %. New API fields per quest: `percent` and `objectives`.
+- The automatic description lists every objective; custom descriptions accept `{goal1}`, `{goal2}`… besides `{goal}`.
+- Default `quests.yml`: documents the list form and adds the weekly `veteran_hunter` example (5 h played + 100 mob kills).
+
+### Behavior changes
+- Single-objective quests (`objective` + `amount`) work as before, and their API fields keep the same meaning.
+- With several objectives, `progress`/`goal` in the API is the overall progress (0–1 out of 1) and `progress_text`/`goal_text` show the percentage.
+
+### Automatic migration
+- Saved progress keeps the 1.0 format for single-objective quests. If a quest gains objectives during the period, the first one keeps its progress and the new ones start from that moment.
+
+## 1.0
+
+First release. The modules move out of LosPerrisStatsAPI 1.3 so the core stays focused on stats, web, API and Discord.
+
+### Changes
+- Nine modules, all off by default: `titles`, `quests`, `streaks`, `playtime` (players), `seasons`, `events`, `holograms` (competition), `moderation`, `alerts` (staff).
+- Its own `config.yml` with banner and "START HERE" box; each module's settings in `settings/<module>.yml`, loaded only when the module is on.
+- `/lpx` command (`/losperrisextras`) with grouped help, `modules`, `reload` and each module's subcommands.
+- Placeholders, endpoints, public page sections, dashboard pages and menus registered through the core's Java API.
+- Spanish and English texts; uses the core's language, time zone and prefix.
+
+### Behavior changes
+- Commands move from `/lpa quests|season|title|event|mod|holo` to `/lpx …`.
+- Without the addon, or with the module off, its endpoints answer 404.
+
+### Automatic migration
+- From LosPerrisStatsAPI 1.3 (config-version 9): the core saves `backups/migration-v10-<date>.zip`, moves settings and data (seasons, events, holograms, sanctions) to `plugins/LosPerrisExtras/` and the addon enables the modules that were on.

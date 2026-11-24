@@ -1,0 +1,11 @@
+# LosPerrisExtras · Tiempo activo (settings/playtime.yml)
+# Recompensas por tiempo de juego activo (sin contar AFK).
+# Se lee solo si modules.playtime: true en plugins/LosPerrisExtras/config.yml. Aplicar cambios: /lpa reload
+# Guía: {{DOCS_URL}}/es/GUIA.md#playtime
+
+# Cada cuántas horas activas se entrega la recompensa (admite decimales: 0.5 = 30 min)
+every-hours: 1
+# No contar el tiempo AFK (requiere el módulo afk)
+exclude-afk: true
+rewards:
+  - "money:100"

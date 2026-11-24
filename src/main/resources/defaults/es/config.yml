@@ -1,0 +1,31 @@
+#  ========================================================================================
+#
+#  ========================================================================================
+#   _               ______              _      _____     _
+#  | |              | ___ \            (_)    |  ___|   | |
+#  | |     ___  ___ | |_/ /__ _ __ _ __ _ ___ | |____  _| |_ _ __ __ _ ___
+#  | |    / _ \/ __||  __/ _ \ '__| '__| / __||  __\ \/ / __| '__/ _` / __|
+#  | |___| (_) \__ \| | |  __/ |  | |  | \__ \| |___>  <| |_| | | (_| \__ \
+#  \_____/\___/|___/\_|  \___|_|  |_|  |_|___/\____/_/\_\\__|_|  \__,_|___/
+#
+#  ========================================================================================
+#                             LosPerrisExtras // Configuración
+#  ========================================================================================
+#
+#  Addon de LosPerrisStatsAPI: misiones, evolución, títulos, rachas, temporadas, eventos,
+#  hologramas, moderación y alertas. Necesita LosPerrisStatsAPI 1.5 o superior.
+#
+#  ┌─ EMPIECE AQUÍ ───────────────────────────────────────────────────────────────────────┐
+#  │ 1. Los módulos se encienden en plugins/LosPerrisStatsAPI/config.yml → modules,        │
+#  │    bajo "# ===== LosPerrisExtras =====" (o con /lpa modules enable <módulo>).         │
+#  │ 2. Guarde y ejecute /lpa reload.                                                      │
+#  │ 3. Los ajustes de cada módulo activo se crean aquí, en settings/<módulo>.yml          │
+#  │ 4. Dudas: /lpa help · /lpa modules · guía: {{DOCS_URL}}/es/GUIA.md
+#  └───────────────────────────────────────────────────────────────────────────────────────┘
+#
+#  El idioma, la zona horaria y el prefijo son los de LosPerrisStatsAPI (su config.yml).
+#  Carpetas: settings/ ajustes · lang/ textos · data/ temporadas, eventos, hologramas, sanciones
+#  ==========================================================================================
+
+# Versión del formato. No la cambie.
+config-version: 2

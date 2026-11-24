@@ -1,0 +1,16 @@
+# LosPerrisExtras · Rachas (settings/streaks.yml)
+# Rachas de conexión diaria con recompensas por día.
+# Se lee solo si modules.streaks: true en plugins/LosPerrisExtras/config.yml. Aplicar cambios: /lpa reload
+# Guía: {{DOCS_URL}}/es/GUIA.md#streaks
+
+# Al pasar este día la racha sigue subiendo, pero las recompensas se repiten en ciclo
+# (con 7, el día 8 da lo del día 1). 0 = sin ciclo.
+cycle-days: 7
+rewards:
+  "1":
+    - "money:50"
+  "3":
+    - "money:150"
+  "7":
+    - "money:500"
+    - "item:DIAMOND:1"

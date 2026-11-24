@@ -1,0 +1,343 @@
+help:
+  cmd:
+    quests:
+      usage: "/lpa quests"
+      desc: "Sus misiones"
+      info: "Muestra sus misiones diarias y semanales con su progreso."
+    evolution:
+      usage: "/lpa evolucion [ranks]"
+      desc: "Su evolución"
+      info: "Su rango, el siguiente y lo que le falta; ranks lista todos los rangos."
+    title:
+      usage: "/lpa title [set <id>|clear]"
+      desc: "Ver y elegir su título"
+      info: "Sin argumentos lista sus títulos; con un id se lo pone; clear lo quita."
+    season:
+      usage: "/lpa season [top <tipo>|hall]"
+      desc: "Temporada actual"
+      info: "Información de la temporada, su top o el salón de la fama."
+    event:
+      usage: "/lpa event [list]"
+      desc: "Evento en curso"
+      info: "Muestra el evento activo y su ranking en vivo; list muestra los disponibles."
+    quests-other:
+      usage: "/lpa quests <jugador>"
+      desc: "Misiones de otro jugador"
+      info: "Muestra las misiones y el progreso de otro jugador."
+    evolution-admin:
+      usage: "/lpa evolucion <jugador> | set <jugador> <rango> | reset <jugador>"
+      desc: "Ver o cambiar la evolución de un jugador"
+      info: "set pone un rango sin dar recompensas; reset lo devuelve al inicial."
+    title-admin:
+      usage: "/lpa title give|take <jugador> <id>"
+      desc: "Dar o quitar títulos"
+      info: "Da o quita un título a un jugador aunque no lo haya desbloqueado."
+    season-admin:
+      usage: "/lpa season end | rename <nombre>"
+      desc: "Cerrar o renombrar la temporada"
+      info: "end la cierra y empieza la siguiente; rename cambia su nombre."
+    event-admin:
+      usage: "/lpa event start <preset|tipo> [duración] [nombre] | stop | cancel"
+      desc: "Iniciar o terminar eventos"
+      info: "start inicia uno; stop lo termina con premios; cancel lo anula sin premios."
+    holo:
+      usage: "/lpa holo create|remove|move|list|refresh"
+      desc: "Hologramas de ranking"
+      info: "create <id> <tipo|event> [periodo] [tamaño] lo coloca donde está usted."
+    mod:
+      usage: "/lpa mod <acción> <jugador> [duración] [motivo]"
+      desc: "Moderar a un jugador"
+      info: "Acciones: kick, warn, mute, unmute, ban, unban, history. Todo queda en el historial."
+    portal:
+      usage: "/lpa portal [status|nether|end|overworld-nether|overworld-end] [on|off]"
+      desc: "Portales del servidor"
+      info: "Consulta o activa/desactiva Nether, End y retorno al Overworld."
+    calendar:
+      usage: "/lpa calendar [list|run <id>|reload]"
+      desc: "Calendario de tareas"
+      info: "Lista entradas, ejecuta una a mano o recarga settings/calendar.yml."
+
+commands:
+  modules:
+    reason:
+      no-holograms: "falta DecentHolograms o FancyHolograms"
+  mod:
+    usage: "/lpa mod <kick|warn|mute|unmute|ban|unban|history> <jugador> [duración] [motivo]"
+  quests:
+    usage: "/lpa quests [jugador]"
+  evolucion:
+    usage: "/lpa evolucion [ranks] | <jugador> | set <jugador> <rango> | reset <jugador>"
+  season:
+    usage: "/lpa season [top <tipo>|hall] | end | rename <nombre>"
+  title:
+    usage: "/lpa title [set <id>|clear] | give|take <jugador> <id>"
+  event:
+    usage: "/lpa event [list] | start <preset|tipo> [duración] [nombre] | stop | cancel"
+  holo:
+    usage: "/lpa holo create <id> <tipo|event> [alltime|weekly|monthly|season] [tamaño] | remove|move <id> | list | refresh"
+
+gui:
+  nav:
+    quests: "&e&lMisiones"
+    evolution: "&a&lEvolución"
+    titles: "&6&lTítulos"
+    seasons: "&e&lTemporada"
+  quests:
+    title: "Misiones de {player}"
+    daily: "&e&lMisiones diarias"
+    weekly: "&6&lMisiones semanales"
+    resets: "&7Se renuevan en: &f{time}"
+    progress: "&7Progreso: &f{progress}&7/&f{goal}"
+    reward: "&7Recompensa: &a{reward}"
+    done: "&a✔ Completada"
+    pending: "&e… En curso"
+    objective: "&7• &f{progress}&7/&f{goal} &8- &7{value}"
+    objective-done: "&a✔ &f{goal}&7/&f{goal} &8- &7{value}"
+    overall: "&7Total: &f{value}%"
+  evolution:
+    title: "Evolución de {player}"
+    current: "&a▶ Rango actual"
+    reached: "&a✔ Alcanzado"
+    next: "&e… Siguiente rango"
+    locked: "&8✘ Bloqueado"
+    start: "&7Rango inicial"
+    requirement: "&7• &f{progress}&7/&f{goal} &8- &7{value}"
+    requirement-done: "&a✔ &f{goal}&7/&f{goal} &8- &7{value}"
+    goal: "&8• &7{value}"
+    reward: "&7Recompensa: &a{reward}"
+  titles:
+    title: "Títulos de {player}"
+    summary: "&6&lTítulos: &f{obtained}/{total}"
+    hint: "&7Click en un título conseguido para usarlo"
+    hint-other: "&7Títulos de este jugador"
+    active: "&a▶ En uso"
+    owned: "&e✔ Conseguido &8(click para usar)"
+    locked: "&c✘ Bloqueado"
+  seasons:
+    title: "Temporada de {player}"
+    ends: "&7Termina en: &f{time}"
+    leader: "&7Líder: &f{player} &8(&a+{value}&8)"
+    hall: "&6&lSalón de la fama"
+    hall-empty: "&7Aún no terminó ninguna temporada."
+    champion: "&e{stat}&7: &f{player} &8({value})"
+    no-winners: "&7Sin ganadores."
+
+moderation:
+  no-reason: "Sin motivo"
+  applied: "&aAcción &f{action} &aaplicada a &f{player}&a."
+  staff: "&8[&cMod&8] &f{player} &7→ &c{action} &8({duration}) &7{reason}"
+  kick-screen: "&cHa sido expulsado.\n&7Motivo: &f{reason}"
+  ban-screen: "&cHa sido baneado.\n&7Motivo: &f{reason}\n&7Duración: &f{duration}"
+  warned: "&e⚠ Advertencia: &f{reason}"
+  muted: "&cHa sido silenciado &8({duration})&c. Motivo: &f{reason}"
+  unmuted: "&aYa puede volver a hablar."
+  muted-chat: "&cEstá silenciado. Tiempo restante: &f{duration}"
+  history-header: "&7Sanciones de &f{player} &8({count})&7:"
+  history-empty: "&7Sin sanciones."
+  history-line: "&8{date} &c{action} &7{reason} &8(por {by})"
+
+portal:
+  usage: "&cUso: /lpa portal status | <nether|end|overworld-nether|overworld-end> <on|off>"
+  set: "&aPortal &f{value}&a: {title}"
+
+calendar:
+  usage: "&cUso: /lpa calendar list | run <id> | reload"
+  empty: "&7No hay entradas en settings/calendar.yml."
+  reloaded: "&aCalendario recargado (&f{number}&a entradas)."
+  missing: "&cNo existe la entrada &f{value}&c."
+  ran: "&aEjecutada la entrada &f{value}&a."
+
+alerts:
+  tps: "TPS bajo: {value} (umbral {threshold})"
+  tps-resolved: "TPS recuperado: {value}"
+  memory: "Memoria alta: {value}% (umbral {threshold}%)"
+  memory-resolved: "Memoria normal: {value}%"
+  database: "El almacenamiento ({value}) no responde"
+  database-resolved: "El almacenamiento ({value}) vuelve a responder"
+
+quests:
+  completed: "&a✔ Misión completada: &f{quest}&a. Recompensa: &f{reward}"
+  broadcast: "&e{player} &7completó la misión &f{quest}"
+  header: "&6&lMisiones de {player}"
+  daily-title: "&e&lDiarias &8(se renuevan en {value})"
+  weekly-title: "&6&lSemanales &8(se renuevan en {value})"
+  line: "&7• &f{quest} &8- &e{progress}/{goal} &8- &7{value}"
+  line-done: "&a✔ &f{quest} &8- &a{goal}/{goal}"
+  line-multi: "&7• &f{quest} &8- &e{progress} &7{value}"
+  line-multi-done: "&a✔ &f{quest} &8- &a100% &7{value}"
+  line-objective: "&8    ◦ &e{progress}/{goal} &8- &7{value}"
+  line-objective-done: "&8    ◦ &a✔ {goal}/{goal} &8- &7{value}"
+  objective:
+    stat: "{stat}: consiga {goal} más"
+    break: "Rompa {goal} de {target}"
+    break-any: "Rompa {goal} bloques"
+    place: "Coloque {goal} de {target}"
+    place-any: "Coloque {goal} bloques"
+    kill: "Mate {goal} {target}"
+    kill-any: "Mate {goal} criaturas"
+    craft: "Fabrique {goal} de {target}"
+    craft-any: "Fabrique {goal} objetos"
+    consume: "Consuma {goal} de {target}"
+    consume-any: "Consuma {goal} alimentos o pociones"
+    fish: "Pesque {goal} peces"
+    enchant: "Encante {goal} objetos"
+    chat: "Envíe {goal} mensajes en el chat"
+
+evolution:
+  rank-up: "&a&l⬆ ¡Evolucionó a &r{rank}&a&l! &7Recompensa: &f{reward}"
+  broadcast: "&e{player} &7evolucionó a &r{rank}"
+  header: "&6&lEvolución de {player}"
+  current: "&7Rango: &r{rank} &8({position}/{total})"
+  next: "&7Siguiente: &r{rank} &8- &e{progress}%"
+  max: "&a✔ Llegó al rango máximo."
+  max-name: "&6MÁX"
+  line: "&8  ◦ &e{progress}/{goal} &8- &7{value}"
+  line-done: "&8  ◦ &a✔ {goal}/{goal} &8- &7{value}"
+  reward: "&7Recompensa: &a{reward}"
+  ranks-header: "&6&lRangos de evolución &7({total}):"
+  ranks-line: "&8{position}. &r{rank} &8- &7{value}"
+  ranks-line-done: "&a{position}. &r{rank} &a✔ &8- &7{value}"
+  start: "rango inicial"
+  set: "&aHecho: &f{player} &7ahora es &r{rank}&a (sin recompensas)."
+  reset: "&aHecho: &f{player} &7volvió a &r{rank}&a."
+  objective:
+    stat: "{stat}: {goal}"
+
+streaks:
+  day: "&6🔥 Racha de conexión: &f{value} &6días seguidos"
+  reward: "&6🔥 Racha de &f{value} &6días. Recompensa: &a{reward}"
+
+playtime:
+  reward: "&a⌚ {value} de juego activo. Recompensa: &f{reward}"
+
+seasons:
+  started: "&a&l¡Empieza la {season}! &7Todo lo que haga desde ahora cuenta para el nuevo ranking."
+  ended:
+    header: "&6&l🏆 ¡Terminó la {season}! &7Campeones:"
+    stat: "&e{stat}:"
+    line: "  &7#{position} &f{player} &8» &a+{value}"
+    empty: "&7Nadie sumó puntos en esta temporada."
+  ended-forced: "&aLa {season} se cerró y empezó una nueva."
+  ending: "&7Cerrando la {season}..."
+  renamed: "&aLa temporada ahora se llama &f{season}&a."
+  usage: "&cUso: &f/lpa season [top <tipo>|hall] &7o &f/lpa season end|rename <nombre>"
+  show:
+    header: "&6&l{season} &7(termina en &f{time}&7)"
+    header-manual: "&6&l{season} &7(sin fecha de fin)"
+    line: "&e{stat}: &f{player}"
+    you: " &8| &7tú: &a#{position} &7(+{value})"
+  top:
+    header: "&6&lTop {stat} &7· &f{season}"
+    line: "&7#{position} &f{player} &8» &a+{value}"
+    empty: "&7Nadie sumó puntos todavía."
+  hall:
+    header: "&6&lSalón de la fama"
+    empty: "&7Aún no terminó ninguna temporada."
+    entry: "&e{season} &8({date})"
+    champion: "  &7{stat}: &f{player} &8({value})"
+
+titles:
+  unlocked: "&6✦ ¡Nuevo título: &r{title}&6! &7Úselo con &f/lpa title"
+  broadcast: "&e{player} &7consiguió el título &r{title}"
+  selected: "&aAhora usa el título &r{title}&a."
+  cleared: "&7Ya no muestra ningún título."
+  not-owned: "&cNo tiene ese título (o no existe)."
+  header: "&6&lTítulos &7({obtained}/{total})"
+  line-active: "&a▶ &r{title} &8[{value}] &7- en uso"
+  line-owned: "&e✔ &r{title} &8[{value}] &7- &f/lpa title {value}"
+  line-locked: "&8✘ &7{title} &8[{value}] &7- {progress}"
+  admin-done: "&aHecho: &f{player} &7/ &f{title}"
+  requirement:
+    stat: "{stat}: {progress}/{goal}"
+    season: "Acabar una temporada en el top {position}"
+    permission: "Exclusivo (permiso)"
+
+events:
+  default-name: "Evento de {stat}"
+  started: "&6&l⚑ ¡Empieza {event}! &7Gane quien más {stat} consiga en &f{time}&7."
+  cancelled: "&cEl evento &f{event} &cse canceló (sin premios)."
+  bossbar: "&e{event} &8| &7tú: &f#{rank} ({score}) &8| &7líder: &f{player} ({value}) &8| &f{time}"
+  ended:
+    header: "&6&l🏁 ¡Terminó {event}! &7Resultados:"
+    line: "  &7#{position} &f{player} &8» &a{value}"
+    empty: "&7Nadie participó."
+  discord:
+    started-title: "⚑ ¡Empieza {event}!"
+    started-body: "Gane quien más {stat} consiga en {time}."
+  already-running: "&cYa hay un evento en curso. Termínelo con &f/lpa event stop&c."
+  bad-stat: "&cPreset o estadística desconocida. Presets: &f{value}"
+  bad-duration: "&cDuración inválida (ej. 30m, 1h, 2h30m; máximo {duration})."
+  none: "&7No hay ningún evento en curso."
+  presets-header: "&6&lEventos preparados:"
+  preset-line: "&e{value} &8- &f{event} &7({stat}, {time})"
+  show:
+    header: "&6&l{event} &7· {stat} &8(queda &f{time}&8)"
+    you: "&7Tú: &a#{position} &7({value})"
+
+holograms:
+  header: "&6&l★ {title} &6&l★"
+  title: "Top {stat} &7({source})"
+  line: "&e#{position} &f{player} &7- &a{value}"
+  empty: "&8#{position} ---"
+  footer: ""
+  no-event: "&7No hay ningún evento en curso"
+  sources:
+    alltime: "total"
+    weekly: "semanal"
+    monthly: "mensual"
+    season: "temporada"
+    event: "Evento"
+  no-backend: "&cInstale DecentHolograms o FancyHolograms para usar hologramas."
+  unknown: "&cNo existe el holograma &f{value}&c."
+  removed: "&aHolograma &f{value} &aborrado."
+  moved: "&aHolograma &f{value} &amovido a su posición."
+  refreshed: "&a{number} hologramas actualizados."
+  bad-id: "&cId inválido (a-z, 0-9, _ o -, máx. 32)."
+  exists: "&cYa existe un holograma &f{value}&c."
+  bad-stat: "&cEstadística desconocida: &f{value}"
+  failed: "&cNo se pudo crear el holograma (vea la consola)."
+  created: "&aHolograma &f{value} &acreado."
+  list-header: "&6&lHologramas &7({number}, {value}):"
+  list-line: "&e{value} &8- &f{stat} &7@ {world} {x} {y} {z}"
+
+module-info:
+  category:
+    players: "Jugadores"
+    competition: "Competición"
+    staff: "Staff"
+  quests:
+    name: "Misiones"
+    desc: "Misiones diarias y semanales con recompensas."
+  evolution:
+    name: "Evolución"
+    desc: "Rangos que se suben con requisitos y recompensas (track de LuckPerms opcional)."
+  streaks:
+    name: "Rachas"
+    desc: "Rachas de conexión diaria con recompensas por día."
+  playtime:
+    name: "Tiempo activo"
+    desc: "Recompensas cada X minutos de juego activo (sin contar AFK)."
+  titles:
+    name: "Títulos"
+    desc: "Títulos que se desbloquean y el jugador elige para mostrar."
+  seasons:
+    name: "Temporadas"
+    desc: "Temporadas con ranking propio, premios y salón de la fama."
+  events:
+    name: "Eventos"
+    desc: "Competiciones cortas con ranking en vivo y bossbar."
+  holograms:
+    name: "Hologramas"
+    desc: "Hologramas de ranking (requiere DecentHolograms o FancyHolograms)."
+  moderation:
+    name: "Moderación"
+    desc: "Kick, warn, mute y ban temporales con historial."
+  alerts:
+    name: "Alertas"
+    desc: "Alertas de TPS, memoria y base de datos (web, juego y Discord)."
+  portal:
+    name: "Portales"
+    desc: "Activa o bloquea portales al Nether, End y Overworld (bypass por permiso)."
+  calendar:
+    name: "Calendario"
+    desc: "Ejecuta mensajes y comandos de consola a horas programadas."

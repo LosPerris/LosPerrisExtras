@@ -1,0 +1,11 @@
+# LosPerrisExtras · Holograms (settings/holograms.yml)
+# Ranking holograms (DecentHolograms or FancyHolograms).
+# Read only when modules.holograms: true in plugins/LosPerrisExtras/config.yml. Apply changes: /lpa reload
+# Guide: {{DOCS_URL}}/en/GUIDE.md#holograms
+
+# auto, decentholograms, fancyholograms or none
+provider: "auto"
+# Default rows (1-15)
+default-size: 10
+# How often they update (minimum 5s). Only changed lines are sent.
+update-interval: "10s"

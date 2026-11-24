@@ -1,0 +1,28 @@
+# LosPerrisExtras · Alertas (settings/alerts.yml)
+# Alertas de TPS, memoria y base de datos.
+# Se lee solo si modules.alerts: true en plugins/LosPerrisExtras/config.yml. Aplicar cambios: /lpa reload
+# Guía: {{DOCS_URL}}/es/GUIA.md#alerts
+
+cooldown-minutes: 10
+check-interval-seconds: 5
+tps:
+  enabled: true
+  # Alerta si el TPS baja de este valor
+  threshold: 15.0
+  sustain-seconds: 30
+memory:
+  enabled: true
+  # Alerta si la memoria usada supera este % del máximo
+  percent: 90
+  sustain-seconds: 60
+database:
+  # Alerta si el almacenamiento (MySQL/SQLite/archivos) deja de responder
+  enabled: true
+  check-interval-seconds: 30
+notify:
+  web: true
+  in-game: true
+  # Requiere el módulo discord-webhook
+  discord: true
+  # Avisar también cuando el problema se resuelve
+  discord-resolved: true

@@ -1,0 +1,65 @@
+# LosPerrisExtras · Evolution (settings/evolution.yml)
+# Generic sample ranks (vanilla only). Replace with your theme (e.g. dinosaurs).
+# Enable: modules.evolution: true in plugins/LosPerrisStatsAPI/config.yml or /lpa modules enable evolution
+# Guide: {{DOCS_URL}}/en/GUIDE.md#evolution
+
+settings:
+  announce: true
+  web-toast: true
+  check-seconds: 60
+
+luckperms:
+  track: "ranks"
+  command: "lp user {uuid} parent settrack {track} {group}"
+  assign-start: true
+
+# First rank is the start (no objectives). Do not rename ids players already have.
+ranks:
+  novice:
+    name: {es: "&7Novato", en: "&7Novice"}
+    icon: WOODEN_SWORD
+
+  adventurer:
+    name: {es: "&aAventurero", en: "&aAdventurer"}
+    objectives:
+      - {objective: "stat:play_time", amount: 2}
+      - {objective: "stat:blocks_broken", amount: 500}
+      - {objective: "stat:mob_kills", amount: 25}
+    rewards: ["item:BREAD:16", "money:100"]
+    icon: STONE_SWORD
+
+  explorer:
+    name: {es: "&2Explorador", en: "&2Explorer"}
+    objectives:
+      - {objective: "stat:play_time", amount: 8}
+      - {objective: "stat:blocks_broken", amount: 2000}
+      - {objective: "stat:mob_kills", amount: 100}
+    rewards: ["item:IRON_INGOT:8", "item:TORCH:32"]
+    icon: IRON_SWORD
+
+  veteran:
+    name: {es: "&bVeterano", en: "&bVeteran"}
+    objectives:
+      - {objective: "stat:play_time", amount: 24}
+      - {objective: "stat:blocks_broken", amount: 8000}
+      - {objective: "stat:mob_kills", amount: 300}
+    rewards: ["item:DIAMOND:2", "item:ENDER_PEARL:4"]
+    icon: DIAMOND_SWORD
+
+  elite:
+    name: {es: "&dÉlite", en: "&dElite"}
+    objectives:
+      - {objective: "stat:play_time", amount: 48}
+      - {objective: "stat:blocks_broken", amount: 20000}
+      - {objective: "stat:mob_kills", amount: 800}
+    rewards: ["item:DIAMOND:6", "item:GOLDEN_APPLE:4"]
+    icon: DIAMOND_CHESTPLATE
+
+  legend:
+    name: {es: "&6&lLeyenda", en: "&6&lLegend"}
+    objectives:
+      - {objective: "stat:play_time", amount: 100}
+      - {objective: "stat:blocks_broken", amount: 50000}
+      - {objective: "stat:mob_kills", amount: 2000}
+    rewards: ["item:NETHERITE_INGOT:1", "item:ENCHANTED_GOLDEN_APPLE:1"]
+    icon: NETHERITE_SWORD

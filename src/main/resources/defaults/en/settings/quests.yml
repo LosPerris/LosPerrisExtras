@@ -1,0 +1,111 @@
+# LosPerrisExtras · Quests (settings/quests.yml)
+# Daily and weekly quests with rewards.
+# Read only when modules.quests: true in plugins/LosPerrisExtras/config.yml. Apply changes: /lpa reload
+# Guide: {{DOCS_URL}}/en/GUIDE.md#quests
+
+settings:
+  # Active quests per period, picked at random (same for the whole server). 0 = all.
+  daily-count: 3
+  weekly-count: 2
+  # How often (seconds) stat objectives are checked
+  update-seconds: 10
+  # Announce in chat when someone completes a quest
+  broadcast: false
+  # Pop-up notice on the web dashboard
+  web-toast: true
+
+# ======================================================================
+#  LIST
+# ======================================================================
+
+# How a quest is defined:
+#   objective:
+#     stat:<stat>                 how much the stat grows in the period (mob_kills, play_time, jumps, distance_walked...)
+#     event:<type>[:<filter>]     break, place, kill, craft, consume (filter = MATERIAL/ENTITY), fish, enchant, chat
+#   amount: target (hours for play_time, km for distance_walked, hearts for damage)
+#   Several objectives (completes when all are met; each with its own amount). When set, objective/amount are ignored:
+#     objectives:
+#       - {objective: "stat:play_time", amount: 5}
+#       - {objective: "stat:mob_kills", amount: 100}
+#   rewards: "money:500", "item:DIAMOND:3", "command:give %player% emerald 2"  ({{DOCS_URL}}/en/variables/rewards.md)
+#   name / description: text or {es: "...", en: "..."}. Without description it is built from the objectives
+#     ({goal} = the first one's amount; {goal1}, {goal2}... = each objective's amount).
+# Resets use general.timezone and general.week-start from config.yml.
+
+daily:
+  hunter:
+    name: {es: "Cazador", en: "Hunter"}
+    objective: "stat:mob_kills"
+    amount: 25
+    rewards: ["money:250"]
+    icon: IRON_SWORD
+  miner:
+    name: {es: "Minero", en: "Miner"}
+    objective: "event:break"
+    amount: 300
+    rewards: ["money:150", "item:BREAD:8"]
+    icon: IRON_PICKAXE
+  diamonds:
+    name: {es: "Brillo azul", en: "Blue shine"}
+    objective: "event:break:DIAMOND_ORE"
+    amount: 3
+    rewards: ["item:DIAMOND:2"]
+    icon: DIAMOND
+  builder:
+    name: {es: "Constructor", en: "Builder"}
+    objective: "event:place"
+    amount: 200
+    rewards: ["money:150"]
+  walker:
+    name: {es: "Explorador", en: "Explorer"}
+    objective: "stat:distance"
+    amount: 2
+    rewards: ["money:200"]
+    icon: LEATHER_BOOTS
+  zombies:
+    name: {es: "Plaga zombi", en: "Zombie plague"}
+    objective: "event:kill:ZOMBIE"
+    amount: 15
+    rewards: ["money:200"]
+    icon: ZOMBIE_HEAD
+  angler:
+    name: {es: "Pescador", en: "Angler"}
+    objective: "event:fish"
+    amount: 5
+    rewards: ["item:COOKED_COD:5"]
+  social:
+    name: {es: "Sociable", en: "Social"}
+    description: {es: "Envía {goal} mensajes en el chat", en: "Send {goal} chat messages"}
+    objective: "event:chat"
+    amount: 10
+    rewards: ["money:50"]
+
+weekly:
+  veteran:
+    name: {es: "Veterano", en: "Veteran"}
+    objective: "stat:play_time"
+    amount: 10
+    rewards: ["money:2000"]
+    icon: CLOCK
+  slayer:
+    name: {es: "Exterminador", en: "Slayer"}
+    objective: "stat:mob_kills"
+    amount: 300
+    rewards: ["money:1500", "item:GOLDEN_APPLE:2"]
+  enchanter:
+    name: {es: "Encantador", en: "Enchanter"}
+    objective: "event:enchant"
+    amount: 5
+    rewards: ["item:LAPIS_LAZULI:32"]
+  veteran_hunter:
+    name: {es: "Veterano cazador", en: "Veteran hunter"}
+    objectives:
+      - {objective: "stat:play_time", amount: 5}
+      - {objective: "stat:mob_kills", amount: 100}
+    rewards: ["money:2500", "item:GOLDEN_APPLE:3"]
+    icon: CROSSBOW
+  baker:
+    name: {es: "Panadero", en: "Baker"}
+    objective: "event:craft:BREAD"
+    amount: 64
+    rewards: ["money:500"]

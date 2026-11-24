@@ -1,0 +1,31 @@
+#  ========================================================================================
+#
+#  ========================================================================================
+#   _               ______              _      _____     _
+#  | |              | ___ \            (_)    |  ___|   | |
+#  | |     ___  ___ | |_/ /__ _ __ _ __ _ ___ | |____  _| |_ _ __ __ _ ___
+#  | |    / _ \/ __||  __/ _ \ '__| '__| / __||  __\ \/ / __| '__/ _` / __|
+#  | |___| (_) \__ \| | |  __/ |  | |  | \__ \| |___>  <| |_| | | (_| \__ \
+#  \_____/\___/|___/\_|  \___|_|  |_|  |_|___/\____/_/\_\\__|_|  \__,_|___/
+#
+#  ========================================================================================
+#                             LosPerrisExtras // Configuration
+#  ========================================================================================
+#
+#  LosPerrisStatsAPI addon: quests, evolution, titles, streaks, seasons, events,
+#  holograms, moderation and alerts. Requires LosPerrisStatsAPI 1.5 or newer.
+#
+#  ┌─ START HERE ──────────────────────────────────────────────────────────────────────────┐
+#  │ 1. Modules are turned on in plugins/LosPerrisStatsAPI/config.yml → modules,           │
+#  │    under "# ===== LosPerrisExtras =====" (or with /lpa modules enable <module>).      │
+#  │ 2. Save and run /lpa reload.                                                          │
+#  │ 3. Each enabled module gets its settings here, in settings/<module>.yml               │
+#  │ 4. Help: /lpa help · /lpa modules · guide: {{DOCS_URL}}/en/GUIDE.md
+#  └───────────────────────────────────────────────────────────────────────────────────────┘
+#
+#  Language, time zone and prefix come from LosPerrisStatsAPI (its config.yml).
+#  Folders: settings/ settings · lang/ texts · data/ seasons, events, holograms, sanctions
+#  ==========================================================================================
+
+# Format version. Do not change it.
+config-version: 2

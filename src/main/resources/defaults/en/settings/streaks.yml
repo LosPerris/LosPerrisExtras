@@ -1,0 +1,16 @@
+# LosPerrisExtras · Streaks (settings/streaks.yml)
+# Daily login streaks with rewards per day.
+# Read only when modules.streaks: true in plugins/LosPerrisExtras/config.yml. Apply changes: /lpa reload
+# Guide: {{DOCS_URL}}/en/GUIDE.md#streaks
+
+# Past this day the streak keeps growing, but rewards repeat in a cycle
+# (with 7, day 8 gives day 1's reward). 0 = no cycle.
+cycle-days: 7
+rewards:
+  "1":
+    - "money:50"
+  "3":
+    - "money:150"
+  "7":
+    - "money:500"
+    - "item:DIAMOND:1"

@@ -1,0 +1,21 @@
+# LosPerrisExtras · Calendar (settings/calendar.yml)
+# At a given time and days: message (chat / Discord) + console commands.
+# Enable: modules.calendar: true · /lpa calendar list|run <id>|reload
+# Guide: {{DOCS_URL}}/en/GUIDE.md#calendar
+
+timezone: "system"
+tick-seconds: 30
+
+entries:
+  # example:
+  # evening-tip:
+  #   enabled: false
+  #   time: "20:00"
+  #   days: [MON, TUE, WED, THU, FRI, SAT, SUN]
+  #   message:
+  #     chat: "&eRemember to back up your base."
+  #     discord: false
+  #     title: ""
+  #     subtitle: ""
+  #   commands:
+  #     - "say Tip of the day"

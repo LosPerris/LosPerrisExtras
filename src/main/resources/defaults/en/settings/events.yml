@@ -1,0 +1,54 @@
+# LosPerrisExtras · Events (settings/events.yml)
+# Short competitions with a live ranking and bossbar.
+# Read only when modules.events: true in plugins/LosPerrisExtras/config.yml. Apply changes: /lpa reload
+# Guide: {{DOCS_URL}}/en/GUIDE.md#events
+
+# An event is a short competition ("most blocks broken in
+# 1 hour"): /lpa event start <preset|stat> [duration] [name], or from the web.
+# Live ranking on the web, the scoreboard (scoreboard.event-lines) and a bossbar.
+# With no event running it costs nothing.
+
+# Seconds between ranking updates (minimum 1)
+update-interval: 5
+
+bossbar: true
+
+# PINK, BLUE, RED, GREEN, YELLOW, PURPLE or WHITE
+bossbar-color: "YELLOW"
+
+# Maximum allowed duration
+max-duration: "7d"
+
+# Finished events to keep
+history-keep: 20
+
+announce:
+  top: 3
+  in-game: true
+  # Needs the discord-webhook module
+  discord: true
+
+# Rewards per rank when the preset has none. Console commands; %player% = winner.
+rewards: {}
+
+# Ready-made events. name: text or {es: ..., en: ...}; duration: 30m, 1h, 2h30m, 1d...
+presets:
+  mineria:
+    stat: "blocks_broken"
+    duration: "1h"
+    name:
+      es: "Fiebre minera"
+      en: "Mining rush"
+    rewards:
+      "1":
+        - "give %player% diamond 5"
+      "2":
+        - "give %player% diamond 3"
+      "3":
+        - "give %player% diamond 1"
+  cazadores:
+    stat: "mob_kills"
+    duration: "30m"
+    name:
+      es: "Cazadores"
+      en: "Hunters"

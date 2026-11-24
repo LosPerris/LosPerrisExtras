@@ -1,0 +1,98 @@
+# LosPerrisExtras · Titles (settings/titles.yml)
+# Titles players unlock and choose to show.
+# Read only when modules.titles: true in plugins/LosPerrisExtras/config.yml. Apply changes: /lpa reload
+# Guide: {{DOCS_URL}}/en/GUIDE.md#titles
+
+# How it is shown; {title} = title name
+format: "&8[&r{title}&8] "
+
+# Put the title before the name in chat (turn off if another chat plugin uses %title%)
+chat-prefix: false
+
+# Put the title in the player list (TAB)
+tab-prefix: false
+
+# Tell the player when they unlock a title
+announce: true
+
+# Auto-select the first unlocked title if the player has none
+auto-select: true
+
+# Seconds between stat-title checks for online players (minimum 10)
+check-interval: 60
+
+# ======================================================================
+#  LIST
+# ======================================================================
+
+# Titles are defined below, under «titles». Players pick
+# theirs with /lpa title <id> or in the menu (/lpa menu). Variable: %title% (and %losperrisapi_title%).
+
+# Each title is unlocked in ONE way:
+#   stat + value      reaching that lifetime value
+#   season-top: N     finishing a season in the top N of any stat
+#   permission        while holding the permission
+# name: text or {es: "...", en: "..."} (& colors allowed). icon: menu material (optional).
+titles:
+  asesino:
+    name: {es: "&cAsesino", en: "&cSlayer"}
+    stat: "player_kills"
+    value: 100
+    icon: "IRON_SWORD"
+  verdugo:
+    name: {es: "&4Verdugo", en: "&4Executioner"}
+    stat: "player_kills"
+    value: 1000
+    icon: "NETHERITE_SWORD"
+  cazador:
+    name: {es: "&2Cazador", en: "&2Hunter"}
+    stat: "mob_kills"
+    value: 1000
+    icon: "BOW"
+  minero:
+    name: {es: "&7Minero", en: "&7Miner"}
+    stat: "blocks_broken"
+    value: 10000
+    icon: "IRON_PICKAXE"
+  excavador:
+    name: {es: "&8Excavador incansable", en: "&8Tireless digger"}
+    stat: "blocks_broken"
+    value: 100000
+    icon: "NETHERITE_PICKAXE"
+  geologo:
+    name: {es: "&bGeólogo", en: "&bGeologist"}
+    stat: "ores_mined"
+    value: 2500
+    icon: "DIAMOND_ORE"
+  constructor:
+    name: {es: "&6Constructor", en: "&6Builder"}
+    stat: "blocks_placed"
+    value: 25000
+    icon: "BRICKS"
+  veterano:
+    name: {es: "&eVeterano", en: "&eVeteran"}
+    stat: "play_time"
+    value: 100
+    icon: "CLOCK"
+  viajero:
+    name: {es: "&aViajero", en: "&aTraveler"}
+    stat: "distance_walked"
+    value: 500
+    icon: "LEATHER_BOOTS"
+  pescador:
+    name: {es: "&3Pescador", en: "&3Angler"}
+    stat: "fish_caught"
+    value: 250
+    icon: "FISHING_ROD"
+  campeon:
+    name: {es: "&6&lCampeón", en: "&6&lChampion"}
+    season-top: 1
+    icon: "TOTEM_OF_UNDYING"
+  podio:
+    name: {es: "&eDel podio", en: "&ePodium"}
+    season-top: 3
+    icon: "GOLD_INGOT"
+  staff:
+    name: {es: "&dStaff", en: "&dStaff"}
+    permission: "losperris.title.staff"
+    icon: "SHIELD"

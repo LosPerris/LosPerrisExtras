@@ -1,0 +1,19 @@
+# LosPerrisExtras · Moderation (settings/moderation.yml)
+# Kick, warn, mute, ban and sanction history.
+# Read only when modules.moderation: true in plugins/LosPerrisExtras/config.yml. Apply changes: /lpa reload
+# Guide: {{DOCS_URL}}/en/GUIDE.md#moderation
+
+# Sanctions kept per player (the oldest are dropped)
+history-max: 100
+# Notify online administrators
+notify-staff: true
+# Send every sanction to Discord (requires the discord-webhook module)
+discord: false
+# Commands a muted player cannot use either
+muted-blocked-commands:
+  - "msg"
+  - "tell"
+  - "w"
+  - "r"
+  - "me"
+  - "say"
