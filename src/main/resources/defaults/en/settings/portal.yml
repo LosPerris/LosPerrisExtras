@@ -1,27 +1,64 @@
 # LosPerrisExtras · Portals (settings/portal.yml)
-# Enable or block Nether / End / return to Overworld. Bypass via permission (LuckPerms).
-# Enable: modules.portal: true · /lpa portal status|nether on|end off …
+# Only registered portals work. Players may place obsidian but cannot light
+# new portals. Travel uses fixed destinations (no 8:1 coordinate scaling).
+#
+# Typical flow:
+#   1. Light the spawn portal (with admin permission) and /lpa portal create spawn
+#   2. Light the Nether one and /lpa portal create nether_hub
+#   3. /lpa portal link spawn nether_hub
 # Guide: {{DOCS_URL}}/en/GUIDE.md#portal
 
-nether:
-  enabled: true
-  deny-message: "&cThe Nether is closed."
-  bypass-permission: "losperris.extras.portal.nether"
+# Block lighting unauthorized portals (flint / fire).
+block-creation: true
+# Block Minecraft from generating portals while traveling.
+block-auto-generation: true
+# Prevent breaking obsidian / portal blocks near official portals.
+protect-official: true
+# Default radius when registering a portal (blocks).
+default-radius: 4
 
+# Bypass: when OFF, losperris.extras.portal.bypass does nothing.
+# ON = holders may light, break and travel outside official portals.
+# /lpa portal bypass on|off
+bypass:
+  enabled: true
+
+messages:
+  deny-create: "&cOnly staff can light official portals."
+  deny-use: "&cThis portal is not authorized. Use the official portal."
+  deny-break: "&cYou cannot break an official portal."
+
+# The End stays a simple toggle (not part of the link system).
 end:
   enabled: true
   deny-message: "&cThe End is closed."
   bypass-permission: "losperris.extras.portal.end"
 
-overworld-from-nether:
-  enabled: true
-  deny-message: "&cYou cannot return to the Overworld from the Nether right now."
-  bypass-permission: "losperris.extras.portal.overworld"
-
-overworld-from-end:
-  enabled: true
-  deny-message: "&cYou cannot return to the Overworld from the End right now."
-  bypass-permission: "losperris.extras.portal.overworld"
-
-# Empty = all worlds. If set, only those world names apply.
+# Empty = all worlds. If set, rules only apply in those world names.
 worlds: []
+
+# Authorized portals. Managed with /lpa portal create|link|remove …
+# Example (uncomment or create via commands):
+#
+# portals:
+#   spawn:
+#     world: world
+#     x: 0.5
+#     y: 65.0
+#     z: 0.5
+#     yaw: 0.0
+#     pitch: 0.0
+#     radius: 4
+#     destination: nether_hub
+#     protect: true
+#   nether_hub:
+#     world: world_nether
+#     x: 0.5
+#     y: 65.0
+#     z: 0.5
+#     yaw: 180.0
+#     pitch: 0.0
+#     radius: 4
+#     destination: spawn
+#     protect: true
+portals: {}

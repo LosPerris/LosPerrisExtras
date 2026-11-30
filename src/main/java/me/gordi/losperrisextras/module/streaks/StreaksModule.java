@@ -1,14 +1,16 @@
 package me.gordi.losperrisextras.module.streaks;
 
 import me.gordi.losperrisextras.LosPerrisExtras;
+import me.gordi.losperrisextras.ExtrasModule;
+import me.gordi.mineapi.core.command.SubCommand;
 import me.gordi.mineapi.core.data.PlayerDataService;
 import me.gordi.mineapi.core.event.PlayerDataReadyEvent;
 import me.gordi.mineapi.core.event.PlayerResetEvent;
-import me.gordi.losperrisextras.ExtrasModule;
 import me.gordi.mineapi.core.reward.Rewards;
 import me.gordi.mineapi.core.time.Zones;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -73,6 +75,9 @@ public final class StreaksModule extends ExtrasModule implements Listener {
         listen(this);
         subscribe(PlayerDataReadyEvent.class, e -> apply(e.player()));
         subscribe(PlayerResetEvent.class, e -> counted.remove(e.uuid()));
+        command(SubCommand.of("streak").aliases("racha", "streaks")
+                .executes(this::onCommand)
+                .build());
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (plugin.data().isLoaded(p.getUniqueId())) apply(p);
         }
@@ -85,6 +90,21 @@ public final class StreaksModule extends ExtrasModule implements Listener {
             }
         });
         placeholder("streak_", this::placeholder);
+    }
+
+    private void onCommand(CommandSender s, String[] a) {
+        if (!(s instanceof Player p)) {
+            i18n().send(s, "streaks.players-only");
+            return;
+        }
+        int cur = streak(p.getUniqueId());
+        Double bestD = plugin.data().read(p.getUniqueId(), json -> json == null ? 0d : PlayerDataService.num(json, BEST));
+        int best = bestD == null ? 0 : bestD.intValue();
+        int next = StreakMath.nextRewardDay(cur, rewards, cycle);
+        i18n().send(p, "streaks.status",
+                "value", String.valueOf(cur),
+                "best", String.valueOf(best),
+                "next", next < 0 ? "-" : String.valueOf(next));
     }
 
     @Override

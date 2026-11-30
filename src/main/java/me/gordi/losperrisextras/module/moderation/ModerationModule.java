@@ -203,7 +203,12 @@ public final class ModerationModule extends ExtrasModule implements Listener {
             }
         }
         if (config().getBoolean("discord", false)) {
-            plugin.api().discord().notice("🔨 " + action, name + " — " + reason + (timed ? " (" + dur + ")" : ""), name);
+            var discord = plugin.api().discord();
+            if (discord.canSend()) {
+                String title = i18n().trDefault("moderation.discord." + action, "player", name);
+                String body = name + " — " + reason + (timed ? " (" + dur + ")" : "");
+                discord.notice(title, body, name);
+            }
         }
     }
 

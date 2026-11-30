@@ -1,224 +1,334 @@
-# LosPerrisExtras guide
+# LosPerrisExtras Guide
 
 Español: [GUIA.md](../es/GUIA.md)
 
-Addon for [LosPerrisStatsAPI](https://github.com/LosPerris/LosPerrisStatsAPI/blob/main/docs/en/GUIDE.md) with quests, rank evolution, titles, streaks, active playtime, seasons, events, holograms, moderation and alerts. For endpoints, placeholders and technical details see the [reference](API_REFERENCE.md).
+Addon for [LosPerrisStatsAPI](https://github.com/LosPerris/LosPerrisStatsAPI) **1.6.1+** (Extras JAR **1.5**).
+Repo: https://github.com/LosPerris/LosPerrisExtras · Releases: https://github.com/LosPerris/LosPerrisExtras/releases/latest · Site: https://losperris.site
 
-## 1. Install
+Adds quests, evolution, titles, streaks, active playtime, seasons, events, holograms, moderation, alerts, **portals** and **calendar**.
 
-1. Needs **LosPerrisStatsAPI 1.5** or newer. Copy `LosPerrisExtras-1.3.jar` into `plugins/` next to the core and start the server.
-2. `plugins/LosPerrisExtras/` is created with `config.yml` (banner and a note), `lang/` and `data/`. Its switches are added to the **core** `config.yml`, in the `# ===== LosPerrisExtras =====` group, and ship **off**.
-3. Turn on the ones you want with `/lpa modules enable <module>` (or in the core `config.yml` followed by `/lpa reload`). Their settings are created in `settings/<module>.yml` the first time.
-4. `/lpa help` lists the commands you can use and `/lpa modules` shows each module's state, next to the core ones. `/lpx` still works as an alias of `/lpa` for now.
+Every module ships **off**. Enable only what you need. Commands live under `/lpa` (temporary alias: `/lpx`).
 
-If you come from LosPerrisStatsAPI 1.3 there is nothing to do: on start, the core saves a copy to `plugins/LosPerrisStatsAPI/backups/migration-v10-<date>.zip` and moves these modules' settings and data (seasons, events, holograms, sanctions) here. The addon imports the modules you had on.
+Technical reference (placeholders, HTTP API): [API_REFERENCE.md](API_REFERENCE.md).
 
-## 2. Where everything is
+---
 
-| Folder or file | What it is for |
+## 1. Install (step by step)
+
+1. Install **LosPerrisStatsAPI 1.6.1+** first.
+2. Drop `LosPerrisExtras-1.4.jar` into the server `plugins/` folder.
+3. Start (or restart) the server.
+4. `plugins/LosPerrisExtras/` is created with `config.yml` (note only), `lang/` and `data/`.
+5. Addon switches appear in **`plugins/LosPerrisStatsAPI/config.yml`**, group `# ===== LosPerrisExtras =====`, all `false`.
+6. Enable a module:
+   - In-game / console: `/lpa modules enable <module>`
+   - Or edit the core `config.yml`, then `/lpa reload`
+7. The first time you enable a module, `plugins/LosPerrisExtras/settings/<module>.yml` is created.
+8. Check `/lpa modules` (status) and `/lpa help` (commands you can use).
+
+### Folders
+
+| Path | What it is |
 |---|---|
-| `config.yml` | Just a note: the switches (`modules:`) live in `LosPerrisStatsAPI/config.yml`, group `# ===== LosPerrisExtras =====` |
-| `settings/<module>.yml` | Each module's settings (`quests.yml`, `titles.yml`…). Created when enabled; a disabled module's file is never opened |
-| `lang/` | The addon's texts (`es.yml`, `en.yml`) |
-| `data/` | `seasons/`, `events/`, `holograms.json` and `sanctions/` |
+| `LosPerrisStatsAPI/config.yml` | Switches `modules.quests`, `modules.portal`, etc. |
+| `LosPerrisExtras/settings/<module>.yml` | That module’s settings (created when enabled) |
+| `LosPerrisExtras/lang/` | Addon texts (es / en) |
+| `LosPerrisExtras/data/` | Data: seasons, events, holograms, sanctions… |
 
-Language, time zone and message prefix come from LosPerrisStatsAPI. Rewards use the core's system (commands, items and money via Vault).
+### Permissions (summary)
 
-## 3. Permissions
+`losperris.extras.admin` (default OP) covers most addon perms and hangs under core `losperris.admin`.
 
-`losperris.extras.admin` (OPs by default) includes all of them; it is also added to the core's `losperris.admin`.
-
-| Permission | Allows |
+| Permission | What it allows |
 |---|---|
-| `losperris.inspect` (core) | `/lpa quests <player>` |
-| `losperris.evolution.admin` | `/lpa evolucion <player> \| set <player> <rank> \| reset <player>` |
-| `losperris.titles.admin` | `/lpa title give\|take <player> <id>` |
-| `losperris.seasons.admin` | `/lpa season end \| rename <name>` |
-| `losperris.events.admin` | `/lpa event start <preset\|type> [duration] [name] \| stop \| cancel` |
-| `losperris.holograms.admin` | `/lpa holo create\|remove\|move\|list\|refresh` |
-| `losperris.moderation` | `/lpa mod <action> <player> [duration] [reason]` and sanction notices |
-| `losperris.alerts.notify` | Receive TPS, memory and database alerts in game |
-| `losperris.title.staff` | Staff titles (no admin permission includes it; give it to whoever needs it) |
-| `losperris.modules` · `losperris.modules.toggle` · `losperris.reload` (core) | `/lpa modules`, `/lpa modules enable\|disable`, `/lpa reload` |
+| `losperris.inspect` | View another player’s quests |
+| `losperris.evolution.admin` | View / set / reset others’ evolution |
+| `losperris.titles.admin` | Give or take titles |
+| `losperris.title.staff` | Unlock staff-marked titles (not granted by admin alone) |
+| `losperris.seasons.admin` | End or rename season |
+| `losperris.events.admin` | Start / stop / cancel events |
+| `losperris.holograms.admin` | Create and manage holograms |
+| `losperris.moderation` | `/lpa mod …` and sanction notices |
+| `losperris.alerts.notify` | In-game alerts and `/lpa alerts` |
+| `losperris.portal.admin` | Manage official portals and light them |
+| `losperris.extras.portal.bypass` | Portal bypass (only if `/lpa portal bypass` is ON) |
+| `losperris.extras.portal.end` | Use End portals when End is closed |
+| `losperris.calendar.admin` | Calendar |
+| `losperris.modules` / `.toggle` / `losperris.reload` | Modules and reload (core) |
 
-## 4. Players
+---
+
+## 2. Enabling and disabling modules
+
+| Action | Command | What it does |
+|---|---|---|
+| Status | `/lpa modules` | Lists core + addon modules (on/off / ⚠) |
+| One module | `/lpa modules quests` | Detail for that module |
+| Enable | `/lpa modules enable quests` | Turns on; creates `settings/quests.yml` if missing |
+| Disable | `/lpa modules disable quests` | Turns off; commands and timers stop |
+| Reload configs | `/lpa reload` | Reloads core + addon settings and lang |
+
+If a module is off, **its commands do not exist** (Tab will not suggest them).
+
+---
+
+## 3. Players
 
 <a id="titles"></a>
 
 ### Titles (`titles`)
 
-Titles earned by statistics, by finishing in a season top or by permission. Players choose which one to show and it appears through `%title%` in chat, TAB and scoreboard.
+Titles earned by stats, season top, or permission. The player picks which one to show (`%losperrisapi_title%`).
 
-- Enable: `modules.titles: true` in the core `config.yml` or `/lpa modules enable titles` (default: off)
-- Settings: `settings/titles.yml` — `titles`: the list of titles and how to earn them; `format / chat-prefix / tab-prefix`: how they are shown
-- List: at the end of `settings/titles.yml`, below the settings
-- Commands: `/lpa title [set <id>|clear]` (player), `/lpa title give|take <player> <id>` (admin)
-- Permissions: `losperris.titles.admin`, `losperris.title.staff`
-- Variables: [titles.md](https://github.com/LosPerris/LosPerrisStatsAPI/blob/main/docs/en/variables/titles.md)
+**Enable:** `/lpa modules enable titles`  
+**Settings:** `settings/titles.yml`
+
+| Command | Who | What it does |
+|---|---|---|
+| `/lpa title` | Player | Lists owned and locked titles (with progress when applicable) |
+| `/lpa title set <id>` | Player | Equips that title (only if owned) |
+| `/lpa title clear` | Player | Clears the active title |
+| `/lpa title give <player> <id>` | Admin (`titles.admin`) | Grants it even if not unlocked |
+| `/lpa title take <player> <id>` | Admin | Removes it |
+
+Aliases: `titulo`, `titles`, `titulos`.
 
 <a id="quests"></a>
 
 ### Quests (`quests`)
 
-Daily and weekly quests with rewards. Ships off: review the rewards before enabling it.
+Daily and weekly quests with rewards. **Review rewards** in `settings/quests.yml` before enabling.
 
-- Enable: `modules.quests: true` in the core `config.yml` or `/lpa modules enable quests` (default: off)
-- Settings: `settings/quests.yml` — `daily / weekly`: the quests and their rewards
-- List: at the end of `settings/quests.yml`, below the settings
-- Objectives: one (`objective` + `amount`) or several with `objectives`, each with its own amount; the quest completes when all are met and the reward is given once. The menu, `/lpa quests` and the web show each objective's progress and the overall %:
+**Enable:** `/lpa modules enable quests`
 
-  ```yaml
-  weekly:
-    veteran_hunter:
-      name: {es: "Veterano cazador", en: "Veteran hunter"}
-      objectives:
-        - {objective: "stat:play_time", amount: 5}
-        - {objective: "stat:mob_kills", amount: 100}
-      rewards: ["money:2500"]
-  ```
-- Commands: `/lpa quests` (player), `/lpa quests <player>` (admin)
-- Permissions: `losperris.inspect`
-- Variables: [quests.md](https://github.com/LosPerris/LosPerrisStatsAPI/blob/main/docs/en/variables/quests.md), [rewards.md](https://github.com/LosPerris/LosPerrisStatsAPI/blob/main/docs/en/variables/rewards.md)
+| Command | Who | What it does |
+|---|---|---|
+| `/lpa quests` | Player | Daily/weekly list, progress and reset timers |
+| `/lpa quests <player>` | Staff (`losperris.inspect`) | Same for another player |
+
+Aliases: `misiones`.
 
 <a id="evolution"></a>
 
 ### Evolution (`evolution`)
 
-Ranks players climb by meeting requirements, with rewards and an optional LuckPerms track. By default they are dinosaurs for T-Rex Craft: from `velociraptor` (start) to `spinosaurus` (top). Ships off: **the default middle ranks and amounts are an example**; tune them before enabling it.
+Lifetime ranks. Completing the next rank’s objectives promotes **one step at a time** and grants rewards once.
 
-- Enable: `modules.evolution: true` in the core `config.yml` or `/lpa modules enable evolution` (default: off)
-- Settings: `settings/evolution.yml` — `settings`: announcements and how often hours are checked; `luckperms`: track and command; `ranks`: the ranks in order
-- Requirements: the same syntax as quests, but counted **for life**. Players climb one rank at a time (a rank is never skipped):
+**Enable:** `/lpa modules enable evolution`  
+**Settings:** `settings/evolution.yml` — sample generic ranks. Edit before opening the server.
 
-  ```yaml
-  ranks:
-    velociraptor:            # the first one is the start rank: no requirements
-      name: {es: "&aVelociraptor", en: "&aVelociraptor"}
-    triceratops:
-      group: triceratops     # track group (defaults to the id)
-      objectives:
-        - {objective: "stat:play_time", amount: 6}        # hours played
-        - {objective: "stat:blocks_broken", amount: 5000} # blocks broken (core stat)
-        - {objective: "stat:mob_kills", amount: 200}
-      rewards: ["money:1500", "item:IRON_INGOT:16"]
-  ```
-- Rewards: once per rank; the highest rewarded rank is stored, so neither `set`/`reset` nor climbing again repeats them.
-- LuckPerms (optional): create the track with the groups in the same order, e.g. `/lp createtrack dinosaurios` and `/lp track dinosaurios append velociraptor` (and so on for each group). On rank-up it runs `lp user {uuid} parent settrack dinosaurios <group>`, which puts the player exactly in the rank's group without touching their other groups (change it in `luckperms.command`, e.g. to `lp user {player} promote {track}`). Without LuckPerms ranks are saved and rewards given; the console says so on enable.
-- When it checks: on join, when kills, deaths, mobs or blocks broken change, and on every `event:` objective. Hours and other stats with no change event are checked every `check-seconds` (60), only if a rank uses them.
-- When you turn it on, players who already meet several ranks climb them all on join and get each rank's rewards.
-- Commands: `/lpa evolucion [ranks]` (player), `/lpa evolucion <player> | set <player> <rank> | reset <player>` (admin). Also in `/lpa menu`, the web profile and `/api/evolution`
-- Permissions: `losperris.evolution.admin`
-- TAB / scoreboard: `%losperrisapi_evolution_rank%`, `%losperrisapi_evolution_next%`, `%losperrisapi_evolution_percent%`, `%losperrisapi_evolution_progress%` (full list in the [reference](API_REFERENCE.md#%EF%B8%8F-2-placeholders-placeholderapi))
+| Command | Who | What it does |
+|---|---|---|
+| `/lpa evolucion` | Player | Current rank, next, % and each requirement |
+| `/lpa evolucion ranks` | Player | Lists every rank |
+| `/lpa evolucion <player>` | Admin | View another player |
+| `/lpa evolucion set <player> <rank>` | Admin | Sets rank **without** rewards |
+| `/lpa evolucion reset <player>` | Admin | Back to start; clears `event:` counters |
+
+Aliases: `evolution`, `evo`.
+
+**Note:** on first enable, players who already meet several ranks may climb multiple steps on join (each reward once).
 
 <a id="streaks"></a>
 
 ### Streaks (`streaks`)
 
-Streak of consecutive login days with a reward for each day of the cycle. Ships off.
+Each calendar day the player joins (server timezone) adds +1. Missing a day resets to 1. Per-day rewards in `settings/streaks.yml`.
 
-- Enable: `modules.streaks: true` in the core `config.yml` or `/lpa modules enable streaks` (default: off)
-- Settings: `settings/streaks.yml` — `cycle-days`: days in the cycle before it restarts; `rewards`: reward for each day
-- Variables: [rewards.md](https://github.com/LosPerris/LosPerrisStatsAPI/blob/main/docs/en/variables/rewards.md)
+**Enable:** `/lpa modules enable streaks`
+
+| Command | Who | What it does |
+|---|---|---|
+| `/lpa streak` | Player | Current streak, best, and next reward day |
+
+Aliases: `racha`, `streaks`. Also messages on join when the day counts.
 
 <a id="playtime"></a>
 
-### Playtime (`playtime`)
+### Active playtime (`playtime`)
 
-Reward every N hours of active play (AFK time does not count). Ships off.
+Counts **active** seconds (AFK excluded if `exclude-afk: true` and core `afk` is on). Every `every-hours` grants `settings/playtime.yml` rewards.
 
-- Enable: `modules.playtime: true` in the core `config.yml` or `/lpa modules enable playtime` (default: off)
-- Settings: `settings/playtime.yml` — `every-hours`: how many hours between rewards; `rewards`: what is given
-- Variables: [rewards.md](https://github.com/LosPerris/LosPerrisStatsAPI/blob/main/docs/en/variables/rewards.md)
+**Enable:** `/lpa modules enable playtime`
 
-## 5. Competition
+| Command | Who | What it does |
+|---|---|---|
+| `/lpa playtime` | Player | Active hours and time until next reward |
+
+Aliases: `tiempo`, `tiempoactivo`.
+
+---
+
+## 4. Competition
 
 <a id="seasons"></a>
 
 ### Seasons (`seasons`)
 
-Seasons (monthly, weekly, every N days or manual) with their own ranking, rewards per rank and a hall of fame. Ships off because it hands out rewards.
+Own ranking (monthly / weekly / every N days / manual), place rewards, hall of fame.
 
-- Enable: `modules.seasons: true` in the core `config.yml` or `/lpa modules enable seasons` (default: off)
-- Settings: `settings/seasons.yml` — `schedule`: season length; `rewards`: rewards per rank
-- Commands: `/lpa season [top <type>|hall]` (player), `/lpa season end | rename <name>` (admin)
-- Permissions: `losperris.seasons.admin`
-- Variables: [seasons.md](https://github.com/LosPerris/LosPerrisStatsAPI/blob/main/docs/en/variables/seasons.md), [rewards.md](https://github.com/LosPerris/LosPerrisStatsAPI/blob/main/docs/en/variables/rewards.md)
+**Enable:** `/lpa modules enable seasons`  
+Configure `rewards` in `settings/seasons.yml` (empty by default) before ending a season.
+
+| Command | What it does |
+|---|---|
+| `/lpa season` | Name, time left, your gains and place |
+| `/lpa season top <type>` | Season leaderboard for that stat |
+| `/lpa season hall` | Hall of fame |
+| `/lpa season end` | Admin: end season (rewards, announce, archive, start next) |
+| `/lpa season rename <name>` | Admin: rename current season |
+
+Aliases: `temporada`, `seasons`. Admin needs `losperris.seasons.admin`.
 
 <a id="events"></a>
 
 ### Events (`events`)
 
-Short competitions, for example "who breaks the most blocks in 1 hour", with a live ranking on the web, the scoreboard and a bossbar. With no event running it costs nothing.
+Short contests (e.g. most blocks in 1 hour) with bossbar and live ranking.
 
-- Enable: `modules.events: true` in the core `config.yml` or `/lpa modules enable events` (default: off)
-- Settings: `settings/events.yml` — `presets`: predefined events for `/lpa event start <preset>`; `rewards`: rewards at the end
-- Commands: `/lpa event [list]` (player), `/lpa event start <preset|type> [duration] [name] | stop | cancel` (admin)
-- Permissions: `losperris.events.admin`
-- Variables: [rewards.md](https://github.com/LosPerris/LosPerrisStatsAPI/blob/main/docs/en/variables/rewards.md)
+**Enable:** `/lpa modules enable events`
+
+| Command | What it does |
+|---|---|
+| `/lpa event` | Active event: name, time, your score and rank |
+| `/lpa event list` | Available presets |
+| `/lpa event start <preset\|stat> [duration] [name]` | Admin: start. Ex: `/lpa event start mineria` |
+| `/lpa event stop` | Admin: end with rewards |
+| `/lpa event cancel` | Admin: cancel **without** rewards |
+
+Aliases: `evento`, `events`. Only **one** event at a time.
 
 <a id="holograms"></a>
 
 ### Holograms (`holograms`)
 
-Ranking holograms (all-time, weekly, monthly, season or event). Needs DecentHolograms or FancyHolograms; without them it shows as ⚠ in `/lpa modules`.
+Floating leaderboards. **Requires** DecentHolograms or FancyHolograms.
 
-- Enable: `modules.holograms: true` in the core `config.yml` or `/lpa modules enable holograms` (default: off)
-- Requires: DecentHolograms / FancyHolograms
-- Settings: `settings/holograms.yml` — `provider`: which hologram plugin to use (auto)
-- Commands: `/lpa holo create|remove|move|list|refresh` (admin)
-- Permissions: `losperris.holograms.admin`
+| Command | What it does |
+|---|---|
+| `/lpa holo create <id> <stat\|event> [period] [size]` | Creates at **your feet**. Period: `alltime` (default), `weekly`, `monthly`, `season` |
+| `/lpa holo remove <id>` | Deletes |
+| `/lpa holo move <id>` | Moves to your position |
+| `/lpa holo list` | Lists ids |
+| `/lpa holo refresh` | Forces text refresh |
 
-## 6. Staff
+**Example:** stand at spawn → `/lpa holo create top_kills player_kills weekly 10`
+
+---
+
+## 5. Staff
 
 <a id="moderation"></a>
 
 ### Moderation (`moderation`)
 
-Kick, warn, mute and ban (also temporary) with history, from the game or the dashboard.
+| Command | What it does |
+|---|---|
+| `/lpa mod kick <player> [reason]` | Kick (must be online) |
+| `/lpa mod warn <player> [reason]` | Warning (logged) |
+| `/lpa mod mute <player> <duration> [reason]` | Mute |
+| `/lpa mod unmute <player> [reason]` | Unmute |
+| `/lpa mod ban <player> <duration> [reason]` | Ban (`perm` allowed) |
+| `/lpa mod unban <player> [reason]` | Unban |
+| `/lpa mod history <player>` | Sanction history |
 
-- Enable: `modules.moderation: true` in the core `config.yml` or `/lpa modules enable moderation` (default: off)
-- Settings: `settings/moderation.yml` — `muted-blocked-commands`: commands blocked for a muted player; `notify-staff`: notify staff
-- Commands: `/lpa mod <action> <player> [duration] [reason]` (admin)
-- Permissions: `losperris.moderation`
+Durations: `30s`, `10m`, `1h`, `1h30m`, `7d`, `1w`, `perm`.
 
 <a id="alerts"></a>
 
 ### Alerts (`alerts`)
 
-Warns when TPS drop, memory fills up or the database fails (web, game and Discord).
+Watches TPS, memory and database. Notifies web, staff chat and Discord with **readable titles**.
 
-- Enable: `modules.alerts: true` or `/lpa modules enable alerts`
-- Settings: `settings/alerts.yml`
-- Permission: `losperris.alerts.notify`
+| Command | Who | What it does |
+|---|---|---|
+| `/lpa alerts` | Staff (`alerts.notify`) | Shows TPS, memory % and DB status |
+
+Optional: `notify.discord-webhook` / `discord-image` in `settings/alerts.yml`.
 
 <a id="portal"></a>
 
 ### Portals (`portal`)
 
-Enable or block Nether / End portals and return to the Overworld. Bypass permissions work with LuckPerms groups.
+Only **registered** portals work. Players may place obsidian but cannot light or travel through unofficial ones. Travel uses a **fixed destination** (no 8:1). Minecraft will not generate portals on travel.
 
-- Enable: `modules.portal: true` or `/lpa modules enable portal`
-- Settings: `settings/portal.yml`
-- Commands: `/lpa portal status | nether|end|overworld-nether|overworld-end on|off`
-- Permissions: `losperris.portal.admin`, `losperris.extras.portal.bypass`, `losperris.extras.portal.nether|end|overworld`
+#### Recommended setup (spawn ↔ Nether)
+
+1. Build and **light** the spawn portal (admin or bypass ON).
+2. Stand in it: `/lpa portal create spawn`
+3. Light the Nether arrival portal: `/lpa portal create nether_hub`
+4. Link: `/lpa portal link spawn nether_hub`
+
+| Command | What it does |
+|---|---|
+| `/lpa portal` / `status` | Summary: count, locks, bypass, End |
+| `/lpa portal list` | All portals |
+| `/lpa portal create <id> [radius]` | Register at **your location** |
+| `/lpa portal link <a> <b>` | Two-way fixed link |
+| `/lpa portal unlink <id>` | Clear destination |
+| `/lpa portal remove <id>` | Unregister (does not break world blocks) |
+| `/lpa portal info <id>` | Details |
+| `/lpa portal tp <id>` | Teleport there |
+| `/lpa portal bypass on\|off` | When OFF, `portal.bypass` does **nothing** |
+| `/lpa portal end on\|off` | Toggle End portals |
+| `/lpa portal reload` | Reload YAML |
 
 <a id="calendar"></a>
 
 ### Calendar (`calendar`)
 
-At a given time and days: chat message (optional Discord via the core webhook) + console commands. Can call
-`/lpa portal …` or other commands.
+At a given time and days: chat, title, Discord and/or console commands.
 
-- Enable: `modules.calendar: true` or `/lpa modules enable calendar`
-- Settings: `settings/calendar.yml` — `timezone`, `entries.<id>.time`, `days`, `message`, `commands`
-- Commands: `/lpa calendar list | run <id> | reload`
-- Permission: `losperris.calendar.admin`
+| Command | What it does |
+|---|---|
+| `/lpa calendar` / `list` | List entries |
+| `/lpa calendar run <id>` | Run that entry **now** (test) |
+| `/lpa calendar reload` | Reload YAML |
 
-## 7. Common problems
+```yaml
+entries:
+  server_closing:                 # internal id only
+    enabled: true
+    time: "20:00"
+    days: [FRI]
+    message:
+      chat: "&cServer closes tomorrow."
+      discord: true
+      discord-title: "Server closing"   # ← nice Discord title
+      discord-image: "https://cdn.example.com/closing.png"
+```
+
+Discord title order: `discord-title` → message `title` → `discord.title`. **Never** the raw id.  
+Webhook/image: entry → global `discord.*` → core webhook.
+
+---
+
+## 6. Common problems
 
 | What happens | What to do |
 |---|---|
-| The addon does not start | Install or update LosPerrisStatsAPI to **1.6** or newer (the console says so). |
-| `/lpa modules` says "DecentHolograms or FancyHolograms missing" | Install one of them and restart. |
-| `/api/quests` (or another addon endpoint) answers 404 | Enable the module with `/lpa modules enable <module>`. |
-| Where are `/lpx quests`, `/lpx season`…? | They are now `/lpa quests`, `/lpa season`… (`/lpx` still works as an alias). |
+| Addon does not start | Update LosPerrisStatsAPI to **1.6.1+** |
+| Command missing | Module is off → `/lpa modules enable <id>` |
+| Holograms show ⚠ | Install DecentHolograms or FancyHolograms and restart |
+| Calendar/alerts Discord silent | Enable core `discord-webhook` or set a custom webhook |
+| Player portals still work | Enable `portal`, keep `block-creation`, register only official ones |
+| `/lpx …` | Still an alias of `/lpa` |
+
+---
+
+## 7. Module index
+
+| Id | Main command | Section |
+|---|---|---|
+| `titles` | `/lpa title` | [Titles](#titles) |
+| `quests` | `/lpa quests` | [Quests](#quests) |
+| `evolution` | `/lpa evolucion` | [Evolution](#evolution) |
+| `streaks` | `/lpa streak` | [Streaks](#streaks) |
+| `playtime` | `/lpa playtime` | [Playtime](#playtime) |
+| `seasons` | `/lpa season` | [Seasons](#seasons) |
+| `events` | `/lpa event` | [Events](#events) |
+| `holograms` | `/lpa holo` | [Holograms](#holograms) |
+| `moderation` | `/lpa mod` | [Moderation](#moderation) |
+| `alerts` | `/lpa alerts` | [Alerts](#alerts) |
+| `portal` | `/lpa portal` | [Portals](#portal) |
+| `calendar` | `/lpa calendar` | [Calendar](#calendar) |

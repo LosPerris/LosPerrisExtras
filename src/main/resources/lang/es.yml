@@ -49,13 +49,25 @@ help:
       desc: "Moderar a un jugador"
       info: "Acciones: kick, warn, mute, unmute, ban, unban, history. Todo queda en el historial."
     portal:
-      usage: "/lpa portal [status|nether|end|overworld-nether|overworld-end] [on|off]"
-      desc: "Portales del servidor"
-      info: "Consulta o activa/desactiva Nether, End y retorno al Overworld."
+      usage: "/lpa portal [status|list|create|link|unlink|remove|info|tp|bypass|end|reload]"
+      desc: "Portales autorizados"
+      info: "Registra, vincula y protege portales oficiales. Bypass on/off."
     calendar:
       usage: "/lpa calendar [list|run <id>|reload]"
       desc: "Calendario de tareas"
       info: "Lista entradas, ejecuta una a mano o recarga settings/calendar.yml."
+    streak:
+      usage: "/lpa streak"
+      desc: "Su racha de conexión"
+      info: "Días seguidos, mejor racha y próximo premio."
+    playtime:
+      usage: "/lpa playtime"
+      desc: "Su tiempo activo"
+      info: "Horas de juego activo (sin AFK) y próximo premio."
+    alerts:
+      usage: "/lpa alerts"
+      desc: "Estado de alertas"
+      info: "TPS, memoria y base de datos (solo staff con permiso)."
 
 commands:
   modules:
@@ -126,6 +138,13 @@ moderation:
   no-reason: "Sin motivo"
   applied: "&aAcción &f{action} &aaplicada a &f{player}&a."
   staff: "&8[&cMod&8] &f{player} &7→ &c{action} &8({duration}) &7{reason}"
+  discord:
+    kick: "🔨 Expulsión"
+    warn: "⚠ Advertencia"
+    mute: "🔇 Silencio"
+    unmute: "🔊 Fin del silencio"
+    ban: "⛔ Ban"
+    unban: "✅ Desbaneo"
   kick-screen: "&cHa sido expulsado.\n&7Motivo: &f{reason}"
   ban-screen: "&cHa sido baneado.\n&7Motivo: &f{reason}\n&7Duración: &f{duration}"
   warned: "&e⚠ Advertencia: &f{reason}"
@@ -137,8 +156,21 @@ moderation:
   history-line: "&8{date} &c{action} &7{reason} &8(por {by})"
 
 portal:
-  usage: "&cUso: /lpa portal status | <nether|end|overworld-nether|overworld-end> <on|off>"
+  usage: "&cUso: /lpa portal status|list|create <id> [radio]|link <a> <b>|unlink <id>|remove <id>|info <id>|tp <id>|bypass <on|off>|end <on|off>|reload"
   set: "&aPortal &f{value}&a: {title}"
+  empty: "&7No hay portales registrados. Use &f/lpa portal create <id>&7."
+  list-header: "&7Portales autorizados &8({number})&7:"
+  created: "&aPortal &f{value}&a registrado (radio {number}). Vincúlelo con &f/lpa portal link&a."
+  linked: "&aVinculados &f{value}&a ↔ &f{title}&a. Destinos fijos; sin ratio 8:1."
+  unlinked: "&aPortal &f{value}&a sin destino."
+  removed: "&aPortal &f{value}&a eliminado."
+  exists: "&cYa existe el portal &f{value}&c."
+  missing: "&cNo existe el portal &f{value}&c."
+  bad-id: "&cId inválido. Use &f[a-z0-9_-]&c, máx. 24."
+  players-only: "&cSolo un jugador puede usar ese subcomando."
+  world-missing: "&cEl mundo &f{value}&c no está cargado."
+  teleported: "&aTeletransportado a &f{value}&a."
+  reloaded: "&aPortales recargados (&f{number}&a)."
 
 calendar:
   usage: "&cUso: /lpa calendar list | run <id> | reload"
@@ -154,6 +186,16 @@ alerts:
   memory-resolved: "Memoria normal: {value}%"
   database: "El almacenamiento ({value}) no responde"
   database-resolved: "El almacenamiento ({value}) vuelve a responder"
+  discord:
+    tps: "⚠ TPS bajo"
+    tps-resolved: "✅ TPS recuperado"
+    memory: "⚠ Memoria alta"
+    memory-resolved: "✅ Memoria normal"
+    database: "⚠ Base de datos"
+    database-resolved: "✅ Base de datos OK"
+  status: "&7TPS: &f{tps} &8| &7Memoria: &f{memory}% &8| &7DB: {db}"
+  status-ok: "&aOK"
+  status-bad: "&cFALLA"
 
 quests:
   completed: "&a✔ Misión completada: &f{quest}&a. Recompensa: &f{reward}"
@@ -206,9 +248,13 @@ evolution:
 streaks:
   day: "&6🔥 Racha de conexión: &f{value} &6días seguidos"
   reward: "&6🔥 Racha de &f{value} &6días. Recompensa: &a{reward}"
+  status: "&6🔥 Racha: &f{value} &6días &8| &7Mejor: &f{best} &8| &7Próximo premio: &f{next}"
+  players-only: "&cSolo un jugador puede ver su racha."
 
 playtime:
   reward: "&a⌚ {value} de juego activo. Recompensa: &f{reward}"
+  status: "&a⌚ Tiempo activo: &f{value} h &8| &7Próximo premio: &f{next}"
+  players-only: "&cSolo un jugador puede ver su tiempo activo."
 
 seasons:
   started: "&a&l¡Empieza la {season}! &7Todo lo que haga desde ahora cuenta para el nuevo ranking."
@@ -337,7 +383,7 @@ module-info:
     desc: "Alertas de TPS, memoria y base de datos (web, juego y Discord)."
   portal:
     name: "Portales"
-    desc: "Activa o bloquea portales al Nether, End y Overworld (bypass por permiso)."
+    desc: "Portales oficiales con destinos fijos; bloquea creación y auto-generación."
   calendar:
     name: "Calendario"
     desc: "Ejecuta mensajes y comandos de consola a horas programadas."

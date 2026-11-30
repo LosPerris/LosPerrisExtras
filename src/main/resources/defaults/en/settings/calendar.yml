@@ -6,16 +6,34 @@
 timezone: "system"
 tick-seconds: 30
 
+# Defaults (each entry may override).
+# Empty webhook = use the core settings/discord.yml webhook.
+# title = embed title when the entry has no discord-title / title.
+discord:
+  webhook: ""
+  image: ""
+  title: "Server notice"
+
 entries:
-  # example:
-  # evening-tip:
-  #   enabled: false
+  # The id (server_closing) is internal only. Discord shows discord-title / title.
+  #
+  # server_closing:
+  #   enabled: true
   #   time: "20:00"
-  #   days: [MON, TUE, WED, THU, FRI, SAT, SUN]
+  #   days: [FRI]
   #   message:
-  #     chat: "&eRemember to back up your base."
-  #     discord: false
-  #     title: ""
-  #     subtitle: ""
-  #   commands:
-  #     - "say Tip of the day"
+  #     chat: "&cThe server closes tomorrow at 10:00."
+  #     discord: true
+  #     discord-title: "Server closing"
+  #     discord-image: "https://cdn.example.com/closing.png"
+  #
+  # pvp_event:
+  #   enabled: true
+  #   time: "18:00"
+  #   days: [SAT, SUN]
+  #   message:
+  #     chat: "&ePvP event at the arena!"
+  #     discord: true
+  #     discord-title: "PvP Event"
+  #     discord-image: "https://cdn.example.com/pvp.png"
+  #     discord-webhook: "https://discord.com/api/webhooks/OTHER_CHANNEL/..."

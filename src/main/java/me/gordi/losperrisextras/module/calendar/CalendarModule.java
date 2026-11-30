@@ -25,17 +25,24 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/** Horarios: a {@code HH:mm} + días → mensaje (chat/Discord) y comandos de consola. */
+/**
+ * Horarios: a {@code HH:mm} + días → mensaje (chat/Discord) y comandos de consola.
+ * Discord puede usar el webhook del núcleo o uno propio por entrada, con imagen opcional.
+ */
 public final class CalendarModule extends ExtrasModule {
 
     public static final String ID = "calendar";
     private static final DateTimeFormatter HM = DateTimeFormatter.ofPattern("HH:mm");
 
     private record Entry(String id, boolean enabled, LocalTime time, Set<DayOfWeek> days,
-                         String chat, boolean discord, String title, String subtitle, List<String> commands) {
+                         String chat, boolean discord, String discordWebhook, String discordImage,
+                         String discordTitle, String title, String subtitle, List<String> commands) {
     }
 
     private ZoneId zone;
+    private String defaultWebhook = "";
+    private String defaultImage = "";
+    private String defaultTitle = "";
     private List<Entry> entries = List.of();
     private final Map<String, String> lastRun = new HashMap<>();
 
@@ -53,8 +60,7 @@ public final class CalendarModule extends ExtrasModule {
                 .executes(this::onCommand)
                 .completes((s, a) -> {
                     if (a.length == 1) {
-                        List<String> out = new ArrayList<>(List.of("list", "run", "reload"));
-                        return out;
+                        return new ArrayList<>(List.of("list", "run", "reload"));
                     }
                     if (a.length == 2 && "run".equalsIgnoreCase(a[0])) {
                         List<String> ids = new ArrayList<>();
@@ -75,6 +81,12 @@ public final class CalendarModule extends ExtrasModule {
             log().warning("calendar: timezone inválida '" + tz + "', se usa la del sistema.");
             zone = ZoneId.systemDefault();
         }
+        ConfigurationSection discord = c.getConfigurationSection("discord");
+        defaultWebhook = discord == null ? "" : blankToEmpty(discord.getString("webhook", ""));
+        defaultImage = discord == null ? "" : blankToEmpty(discord.getString("image", ""));
+        defaultTitle = discord == null ? "" : blankToEmpty(discord.getString("title", "Aviso del servidor"));
+        if (defaultTitle.isBlank()) defaultTitle = "Aviso del servidor";
+
         Map<String, Entry> map = new LinkedHashMap<>();
         ConfigurationSection root = c.getConfigurationSection("entries");
         if (root != null) {
@@ -114,10 +126,14 @@ public final class CalendarModule extends ExtrasModule {
         ConfigurationSection msg = s.getConfigurationSection("message");
         String chat = msg == null ? "" : msg.getString("chat", "");
         boolean discord = msg != null && msg.getBoolean("discord", false);
+        String discordWebhook = msg == null ? "" : blankToEmpty(msg.getString("discord-webhook", ""));
+        String discordImage = msg == null ? "" : blankToEmpty(msg.getString("discord-image", ""));
+        String discordTitle = msg == null ? "" : blankToEmpty(msg.getString("discord-title", ""));
         String title = msg == null ? "" : msg.getString("title", "");
         String subtitle = msg == null ? "" : msg.getString("subtitle", "");
         List<String> commands = s.getStringList("commands");
-        return new Entry(id, enabled, time, Set.copyOf(days), chat, discord, title, subtitle, List.copyOf(commands));
+        return new Entry(id, enabled, time, Set.copyOf(days), chat, discord, discordWebhook, discordImage,
+                discordTitle, title, subtitle, List.copyOf(commands));
     }
 
     private void tick() {
@@ -149,19 +165,58 @@ public final class CalendarModule extends ExtrasModule {
             String st = Text.color(fill(e.subtitle == null ? "" : e.subtitle, vars));
             for (Player p : Bukkit.getOnlinePlayers()) p.sendTitle(t, st, 10, 70, 20);
         }
-        if (e.discord) {
-            var discord = plugin.api().discord();
-            if (discord.available()) {
-                String body = e.chat == null || e.chat.isBlank() ? e.id : Text.strip(Text.color(fill(e.chat, vars)));
-                discord.notice("Calendar: " + e.id, body, null);
-            }
-        }
+        if (e.discord) sendDiscord(e, vars);
         for (String cmd : e.commands) {
             if (cmd == null || cmd.isBlank()) continue;
             String line = fill(cmd, vars);
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), line.startsWith("/") ? line.substring(1) : line);
         }
         if (force) log().info("calendar: ejecutada entrada " + e.id + " (manual).");
+    }
+
+    private void sendDiscord(Entry e, Map<String, String> vars) {
+        var discord = plugin.api().discord();
+        if (!discord.canSend()) {
+            log().warning("calendar: Discord no disponible (active discord-webhook en el núcleo).");
+            return;
+        }
+        String webhook = firstNonBlank(e.discordWebhook, defaultWebhook);
+        String image = firstNonBlank(e.discordImage, defaultImage);
+        if (webhook.isEmpty() && !discord.available()) {
+            log().warning("calendar: entries." + e.id + " pide Discord sin webhook propio ni el del núcleo.");
+            return;
+        }
+        // Título legible: discord-title → title del juego → discord.title global. Nunca el id feo.
+        String title = firstNonBlank(
+                plain(e.discordTitle, vars),
+                plain(e.title, vars),
+                plain(defaultTitle, vars));
+        if (title.isBlank()) title = "Aviso del servidor";
+
+        String chat = plain(e.chat, vars);
+        String subtitle = plain(e.subtitle, vars);
+        String body = !chat.isBlank() ? chat
+                : !subtitle.isBlank() ? subtitle
+                : vars.get("date") + " · " + vars.get("time");
+
+        discord.notice(title, body, null, webhook.isEmpty() ? null : webhook, image.isEmpty() ? null : image);
+    }
+
+    private static String plain(String template, Map<String, String> vars) {
+        if (template == null || template.isBlank()) return "";
+        return Text.strip(Text.color(fill(template, vars))).trim();
+    }
+
+    private static String blankToEmpty(String s) {
+        return s == null ? "" : s.trim();
+    }
+
+    private static String firstNonBlank(String... values) {
+        if (values == null) return "";
+        for (String v : values) {
+            if (v != null && !v.isBlank()) return v.trim();
+        }
+        return "";
     }
 
     private static String fill(String template, Map<String, String> vars) {
@@ -180,7 +235,8 @@ public final class CalendarModule extends ExtrasModule {
             }
             for (Entry e : entries) {
                 s.sendMessage(Text.color("&7- &f" + e.id + " &8| &7" + e.time.format(HM)
-                        + " &8| " + (e.enabled ? "&aon" : "&coff")));
+                        + " &8| " + (e.enabled ? "&aon" : "&coff")
+                        + (e.discord ? " &8| &9discord" : "")));
             }
             return;
         }

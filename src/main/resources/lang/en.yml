@@ -49,13 +49,25 @@ help:
       desc: "Moderate a player"
       info: "Actions: kick, warn, mute, unmute, ban, unban, history. Everything is logged."
     portal:
-      usage: "/lpa portal [status|nether|end|overworld-nether|overworld-end] [on|off]"
-      desc: "Server portals"
-      info: "Check or toggle Nether, End and return to Overworld."
+      usage: "/lpa portal [status|list|create|link|unlink|remove|info|tp|bypass|end|reload]"
+      desc: "Authorized portals"
+      info: "Register, link and protect official portals. Bypass on/off."
     calendar:
       usage: "/lpa calendar [list|run <id>|reload]"
       desc: "Scheduled tasks"
       info: "List entries, run one manually or reload settings/calendar.yml."
+    streak:
+      usage: "/lpa streak"
+      desc: "Your login streak"
+      info: "Current days, best streak and next reward."
+    playtime:
+      usage: "/lpa playtime"
+      desc: "Your active playtime"
+      info: "Active hours (excluding AFK) and next reward."
+    alerts:
+      usage: "/lpa alerts"
+      desc: "Alerts status"
+      info: "TPS, memory and database (staff with permission)."
 
 commands:
   modules:
@@ -126,6 +138,13 @@ moderation:
   no-reason: "No reason"
   applied: "&aAction &f{action} &aapplied to &f{player}&a."
   staff: "&8[&cMod&8] &f{player} &7→ &c{action} &8({duration}) &7{reason}"
+  discord:
+    kick: "🔨 Kick"
+    warn: "⚠ Warning"
+    mute: "🔇 Mute"
+    unmute: "🔊 Unmute"
+    ban: "⛔ Ban"
+    unban: "✅ Unban"
   kick-screen: "&cYou have been kicked.\n&7Reason: &f{reason}"
   ban-screen: "&cYou have been banned.\n&7Reason: &f{reason}\n&7Duration: &f{duration}"
   warned: "&e⚠ Warning: &f{reason}"
@@ -137,8 +156,21 @@ moderation:
   history-line: "&8{date} &c{action} &7{reason} &8(by {by})"
 
 portal:
-  usage: "&cUsage: /lpa portal status | <nether|end|overworld-nether|overworld-end> <on|off>"
+  usage: "&cUsage: /lpa portal status|list|create <id> [radius]|link <a> <b>|unlink <id>|remove <id>|info <id>|tp <id>|bypass <on|off>|end <on|off>|reload"
   set: "&aPortal &f{value}&a: {title}"
+  empty: "&7No portals registered. Use &f/lpa portal create <id>&7."
+  list-header: "&7Authorized portals &8({number})&7:"
+  created: "&aPortal &f{value}&a registered (radius {number}). Link it with &f/lpa portal link&a."
+  linked: "&aLinked &f{value}&a ↔ &f{title}&a. Fixed destinations; no 8:1 ratio."
+  unlinked: "&aPortal &f{value}&a has no destination."
+  removed: "&aPortal &f{value}&a removed."
+  exists: "&cPortal &f{value}&c already exists."
+  missing: "&cPortal &f{value}&c does not exist."
+  bad-id: "&cInvalid id. Use &f[a-z0-9_-]&c, max 24."
+  players-only: "&cOnly a player can use that subcommand."
+  world-missing: "&cWorld &f{value}&c is not loaded."
+  teleported: "&aTeleported to &f{value}&a."
+  reloaded: "&aPortals reloaded (&f{number}&a)."
 
 calendar:
   usage: "&cUsage: /lpa calendar list | run <id> | reload"
@@ -154,6 +186,16 @@ alerts:
   memory-resolved: "Memory back to normal: {value}%"
   database: "Storage ({value}) is not responding"
   database-resolved: "Storage ({value}) is responding again"
+  discord:
+    tps: "⚠ Low TPS"
+    tps-resolved: "✅ TPS recovered"
+    memory: "⚠ High memory"
+    memory-resolved: "✅ Memory OK"
+    database: "⚠ Database"
+    database-resolved: "✅ Database OK"
+  status: "&7TPS: &f{tps} &8| &7Memory: &f{memory}% &8| &7DB: {db}"
+  status-ok: "&aOK"
+  status-bad: "&cFAIL"
 
 quests:
   completed: "&a✔ Quest completed: &f{quest}&a. Reward: &f{reward}"
@@ -206,9 +248,13 @@ evolution:
 streaks:
   day: "&6🔥 Login streak: &f{value} &6days in a row"
   reward: "&6🔥 {value}-day streak. Reward: &a{reward}"
+  status: "&6🔥 Streak: &f{value} &6days &8| &7Best: &f{best} &8| &7Next reward: &f{next}"
+  players-only: "&cOnly a player can view their streak."
 
 playtime:
   reward: "&a⌚ {value} of active play. Reward: &f{reward}"
+  status: "&a⌚ Active playtime: &f{value} h &8| &7Next reward: &f{next}"
+  players-only: "&cOnly a player can view their active playtime."
 
 seasons:
   started: "&a&l{season} begins! &7Everything you do from now on counts for the new ranking."
@@ -337,7 +383,7 @@ module-info:
     desc: "TPS, memory and database alerts (web, game and Discord)."
   portal:
     name: "Portals"
-    desc: "Enable or block Nether, End and Overworld portals (permission bypass)."
+    desc: "Official portals with fixed destinations; blocks creation and auto-generation."
   calendar:
     name: "Calendar"
     desc: "Run chat/Discord messages and console commands on a schedule."

@@ -6,7 +6,10 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import me.gordi.losperrisextras.LosPerrisExtras;
 import me.gordi.losperrisextras.ExtrasModule;
+import me.gordi.mineapi.core.command.SubCommand;
+import me.gordi.mineapi.core.text.Text;
 import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 
@@ -76,6 +79,18 @@ public final class AlertsModule extends ExtrasModule {
             asyncTimer("database", every, every, this::checkDatabase);
         }
         plugin.api().web().admin(this, "GET", "alerts", r -> WebApi.Reply.ok(status()));
+        command(SubCommand.of("alerts").aliases("alertas")
+                .permission(ExtrasPerms.ALERTS_NOTIFY)
+                .executes(this::onCommand)
+                .build());
+    }
+
+    private void onCommand(CommandSender s, String[] a) {
+        String db = dbOk ? i18n().trDefault("alerts.status-ok") : i18n().trDefault("alerts.status-bad");
+        i18n().send(s, "alerts.status",
+                "tps", String.format(Locale.ROOT, "%.1f", lastTps),
+                "memory", String.valueOf(lastMem),
+                "db", Text.color(db));
     }
 
     @Override
@@ -156,8 +171,20 @@ public final class AlertsModule extends ExtrasModule {
             }
         }
         if (c.getBoolean("notify.discord", true) && (!resolved || c.getBoolean("notify.discord-resolved", true))) {
-            plugin.api().discord().alert(resolved ? "✅ " + type : "⚠ " + type, text, resolved ? 0x55FF55 : 0xFF5555);
+            var discord = plugin.api().discord();
+            if (!discord.canSend()) return;
+            String webhook = blank(c.getString("notify.discord-webhook", ""));
+            String image = blank(c.getString("notify.discord-image", ""));
+            if (webhook.isEmpty() && !discord.available()) return;
+            String titleKey = resolved ? "alerts.discord." + type + "-resolved" : "alerts.discord." + type;
+            String title = i18n().trDefault(titleKey, "value", value, "threshold", threshold);
+            discord.alert(title, text, resolved ? 0x55FF55 : 0xFF5555,
+                    webhook.isEmpty() ? null : webhook, image.isEmpty() ? null : image);
         }
+    }
+
+    private static String blank(String s) {
+        return s == null ? "" : s.trim();
     }
 
     // ------------------------------------------------------------------ consultas

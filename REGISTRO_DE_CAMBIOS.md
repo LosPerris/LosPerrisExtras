@@ -2,21 +2,19 @@
 
 English: [CHANGELOG.md](CHANGELOG.md)
 
+## 1.5 — portales, Discord calendario, docs, comandos jugador
+
+### Cambios
+- `portal`: solo oficiales, destinos fijos, bloqueo creación/auto-gen, protección, bypass on/off.
+- `calendar`: webhook e imagen por entrada; títulos legibles (nunca el id).
+- `alerts` / `moderation`: títulos Discord legibles; alerts con webhook/imagen; `/lpa alerts`.
+- Comandos `/lpa streak` y `/lpa playtime`; guías ES/EN completas; enlaces GitHub alineados.
+- Requiere LosPerrisStatsAPI **1.6.1+**.
+
 ## 1.4 — portal, calendar, evolution genérico
 
 ### Cambios
-- Nuevo módulo `portal` (apagado): activa/bloquea Nether / End / vuelta al Overworld; bypass con permisos LuckPerms.
-  `/lpa portal …`
-- Nuevo módulo `calendar` (apagado): entradas a una hora con mensaje chat/Discord + comandos de consola.
-  `/lpa calendar list|run|reload`
-- Defaults de `evolution` genéricos vanilla (novato → leyenda, track `ranks`), sin dinosaurios ni ítems de mods.
-- Requiere LosPerrisStatsAPI **1.6+**. Docs: https://github.com/LosPerris/LosPerrisExtras
-
-### Cambios de comportamiento
-- Instalaciones nuevas ven rangos genéricos. Un `settings/evolution.yml` ya en disco no se sobrescribe.
-
-### Migración automática
-- Interruptores `portal` / `calendar` en off en el `config.yml` del núcleo al registrar el addon.
+- Módulos `portal` / `calendar` (apagados); evolution genérico; docs en LosPerrisExtras.
 
 ## 1.3 — evolución
 

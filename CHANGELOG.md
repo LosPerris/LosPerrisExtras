@@ -2,21 +2,19 @@
 
 Español: [REGISTRO_DE_CAMBIOS.md](REGISTRO_DE_CAMBIOS.md)
 
+## 1.5 — portals, calendar Discord, docs, player commands
+
+### Changes
+- `portal`: official portals only, fixed destinations, block lighting/auto-gen, protect, bypass on/off.
+- `calendar`: custom Discord webhook + image per entry; human titles (never raw ids).
+- `alerts` / `moderation`: readable Discord titles; alerts optional webhook/image; `/lpa alerts`.
+- `streak` / `playtime` player commands + `/lpa help` entries.
+- Full command guides (ES/EN); aligned GitHub links. Requires LosPerrisStatsAPI **1.6.1+**.
+
 ## 1.4 — portal, calendar, generic evolution defaults
 
 ### Changes
-- New `portal` module (off by default): toggle Nether / End / return-to-Overworld portals; bypass permissions work with
-  LuckPerms (`losperris.extras.portal.*`, `losperris.extras.portal.bypass`). `/lpa portal …`
-- New `calendar` module (off by default): timed entries with chat/Discord message + console commands.
-  `/lpa calendar list|run|reload`
-- Default `evolution` ranks are generic vanilla (novice → legend, track `ranks`), not dinosaurs / third-party items.
-- Requires LosPerrisStatsAPI **1.6+**. Docs under https://github.com/LosPerris/LosPerrisExtras
-
-### Behavior changes
-- Fresh installs get generic evolution ranks. Existing `settings/evolution.yml` on disk is not overwritten.
-
-### Automatic migration
-- `portal` / `calendar` switches added off in the core `config.yml` when the addon registers.
+- `portal` / `calendar` modules (off by default); generic evolution ranks; docs under LosPerrisExtras.
 
 ## 1.3 — evolution
 

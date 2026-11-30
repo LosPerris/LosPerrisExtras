@@ -1,6 +1,7 @@
 package me.gordi.losperrisextras;
 
 import me.gordi.losperrisextras.module.evolution.EvolutionModule;
+import me.gordi.losperrisextras.module.portal.PortalModule;
 import me.gordi.mineapi.core.config.ConfigLayout;
 import me.gordi.mineapi.core.config.ConfigMigrator;
 import me.gordi.mineapi.core.config.ConfigService;
@@ -40,7 +41,9 @@ public final class ExtrasConfig {
      * Listas del usuario en los ajustes de los módulos del addon (el núcleo no las conoce): no se rellenan con las
      * entradas de ejemplo del JAR. User-owned maps of the addon modules, never filled with the bundled examples.
      */
-    private static final Map<String, List<String>> USER_MAPS = Map.of(EvolutionModule.ID, List.of("ranks"));
+    private static final Map<String, List<String>> USER_MAPS = Map.of(
+            EvolutionModule.ID, List.of("ranks"),
+            PortalModule.ID, List.of("portals"));
 
     private final JavaPlugin plugin;
     private final Supplier<String> language;

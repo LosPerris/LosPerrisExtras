@@ -1,37 +1,40 @@
-# 📚 Referencia de LosPerrisExtras 1.3
+# Referencia de LosPerrisExtras 1.5
 
-Comandos, placeholders y API HTTP del addon. English: [API_REFERENCE.md](../en/API_REFERENCE.md). Guía: [GUIA.md](GUIA.md).
+Comandos, placeholders y API HTTP del addon. English: [API_REFERENCE.md](../en/API_REFERENCE.md). Guía detallada: [GUIA.md](GUIA.md).
+Núcleo: https://github.com/LosPerris/LosPerrisStatsAPI · Addon: https://github.com/LosPerris/LosPerrisExtras · Web: https://losperris.site  
 Lo común (api-key, página pública, dashboard) está en la [referencia del núcleo](https://github.com/LosPerris/LosPerrisStatsAPI/blob/main/docs/es/API_REFERENCE.md).
 
 ---
 
-## 🎮 1. Comandos
-**Comando:** `/lpa` (el del núcleo; `/losperrisextras` y `/lpx` quedan como alias temporales). Los subcomandos de un módulo apagado no existen.
+## 1. Comandos
 
-| Comando | Descripción |
-| :--- | :--- |
-| `/lpa help` · `/lpa version` | Ayuda del núcleo y del addon juntas (solo lo que usted puede usar); versión del núcleo y de los addons. |
-| `/lpa quests` (alias `misiones`) | Misiones diarias y semanales, progreso y tiempo hasta el cambio (módulo `quests`). |
-| `/lpa evolucion` (alias `evolution`, `evo`) · `/lpa evolucion ranks` | Su rango, el siguiente con el avance de cada requisito y su recompensa; `ranks` lista todos los rangos (módulo `evolution`). También en `/lpa menu`. |
-| `/lpa season` (alias `temporada`) · `/lpa season top <tipo>` · `/lpa season hall` | Temporada actual (lo que usted lleva y su puesto), top de la temporada y salón de la fama (módulo `seasons`). |
-| `/lpa title` (alias `titulo`) · `/lpa title set <id>` · `/lpa title clear` | Sus títulos (conseguidos y bloqueados con progreso), elegir el activo o quitarlo (módulo `titles`). También en `/lpa menu`. |
-| `/lpa event` (alias `evento`) · `/lpa event list` | Evento en curso con su puesto, o los eventos preparados (módulo `events`). |
+**Base:** `/lpa` (núcleo; `/losperrisextras` y `/lpx` son alias temporales). Si el módulo está apagado, el subcomando no existe.
+Explicación paso a paso de cada uno: [GUIA.md](GUIA.md).
+
+| Comando | Módulo | Descripción |
+| :--- | :--- | :--- |
+| `/lpa help` · `/lpa version` | núcleo | Ayuda (solo lo que puede usar) y versiones |
+| `/lpa quests` · `misiones` | quests | Sus misiones diarias/semanales |
+| `/lpa evolucion` · `evolution` · `evo` · `ranks` | evolution | Su rango / lista de rangos |
+| `/lpa title` · `set` · `clear` | titles | Ver, equipar o quitar título |
+| `/lpa streak` · `racha` | streaks | Racha actual, mejor y próximo premio |
+| `/lpa playtime` · `tiempo` | playtime | Horas activas y próximo premio |
+| `/lpa season` · `top` · `hall` | seasons | Temporada, top y salón de la fama |
+| `/lpa event` · `list` | events | Evento activo o presets |
 
 | Comando de administración | Permiso | Descripción |
 | :--- | :--- | :--- |
-| `/lpa modules [módulo]` · `/lpa modules enable\|disable <módulo>` | `losperris.modules` · `losperris.modules.toggle` | Estado de los módulos (del núcleo y del addon) o activarlos/apagarlos en vivo. |
-| `/lpa reload` | `losperris.reload` | Recarga el núcleo y el addon (`settings/` y `lang/`). |
-| `/lpa quests <jugador>` | `losperris.inspect` | Misiones de otro jugador. |
-| `/lpa evolucion <jugador>` | `losperris.evolution.admin` | Evolución de otro jugador. |
-| `/lpa evolucion set <jugador> <rango>` · `/lpa evolucion reset <jugador>` | `losperris.evolution.admin` | Poner un rango (sin recompensas; tampoco se darán después) o volver al inicial (borra sus contadores `event:`). Con LuckPerms se aplica el grupo. Si sus estadísticas ya cumplen un rango más alto, vuelve a subir en la próxima revisión, sin repetir recompensas. |
-| `/lpa mod <warn\|kick\|mute\|unmute\|ban\|unban> <jugador> [duración] [motivo]` | `losperris.moderation` | Sanciones (módulo `moderation`). Duración en `mute`/`ban`: `30s`, `10m`, `1h30m`, `7d`, `1w` o `perm`. |
-| `/lpa mod history <jugador>` | `losperris.moderation` | Historial de sanciones. |
-| `/lpa season end` · `/lpa season rename <nombre>` | `losperris.seasons.admin` | Terminar la temporada ya (archivo, premios, salón de la fama y nueva temporada) o renombrar la actual. |
-| `/lpa title give\|take <jugador> <id>` | `losperris.titles.admin` | Dar o quitar un título manualmente. |
-| `/lpa event start <preset\|estadística> [duración] [nombre]` | `losperris.events.admin` | Empezar un evento (p. ej. `/lpa event start mineria` o `/lpa event start kills 30m Duelo`). |
-| `/lpa event stop` · `/lpa event cancel` | `losperris.events.admin` | Terminar el evento con premios y anuncio, o cancelarlo sin premios. |
-| `/lpa holo create <id> <estadística\|event> [alltime\|weekly\|monthly\|season] [tamaño]` | `losperris.holograms.admin` | Holograma de ranking donde usted está (DecentHolograms o FancyHolograms). |
-| `/lpa holo remove\|move\|refresh <id>` · `/lpa holo list` | `losperris.holograms.admin` | Borrar, mover a su posición, actualizar o listar hologramas. |
+| `/lpa modules …` · `/lpa reload` | `modules` / `reload` | Estado, enable/disable, recarga |
+| `/lpa quests <jugador>` | `inspect` | Misiones de otro |
+| `/lpa evolucion <jugador\|set\|reset>` | `evolution.admin` | Ver / forzar rango / reset |
+| `/lpa title give\|take <jugador> <id>` | `titles.admin` | Dar o quitar título |
+| `/lpa season end\|rename` | `seasons.admin` | Cerrar o renombrar temporada |
+| `/lpa event start\|stop\|cancel` | `events.admin` | Gestionar eventos |
+| `/lpa holo create\|remove\|move\|list\|refresh` | `holograms.admin` | Hologramas de ranking |
+| `/lpa mod <kick\|warn\|mute\|unmute\|ban\|unban\|history>` | `moderation` | Sanciones; duración `30s`…`perm` |
+| `/lpa alerts` | `alerts.notify` | Estado TPS / memoria / DB |
+| `/lpa portal status\|list\|create\|link\|unlink\|remove\|info\|tp\|bypass\|end\|reload` | `portal.admin` | Portales oficiales |
+| `/lpa calendar list\|run\|reload` | `calendar.admin` | Calendario de avisos |
 
 ---
 

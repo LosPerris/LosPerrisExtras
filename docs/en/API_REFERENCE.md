@@ -1,7 +1,8 @@
-# 📚 LosPerrisExtras 1.3 reference
+# LosPerrisExtras 1.5 reference
 
-The addon's commands, placeholders and HTTP API. Español: [API_REFERENCE.md](../es/API_REFERENCE.md). Guide: [GUIDE.md](GUIDE.md).
-Shared parts (api-key, public page, dashboard) are in the [core reference](https://github.com/LosPerris/LosPerrisStatsAPI/blob/main/docs/en/API_REFERENCE.md).
+Commands, placeholders and HTTP API. Español: [API_REFERENCE.md](../es/API_REFERENCE.md). Full guide: [GUIDE.md](GUIDE.md).  
+Core: https://github.com/LosPerris/LosPerrisStatsAPI · Addon: https://github.com/LosPerris/LosPerrisExtras · Site: https://losperris.site  
+Shared parts (api-key, public page, dashboard): [core reference](https://github.com/LosPerris/LosPerrisStatsAPI/blob/main/docs/en/API_REFERENCE.md).
 
 ---
 

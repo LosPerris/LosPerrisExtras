@@ -1,13 +1,15 @@
 package me.gordi.losperrisextras.module.playtime;
 
 import me.gordi.losperrisextras.LosPerrisExtras;
-import me.gordi.mineapi.core.data.PlayerDataService;
 import me.gordi.losperrisextras.ExtrasModule;
+import me.gordi.mineapi.core.command.SubCommand;
+import me.gordi.mineapi.core.data.PlayerDataService;
 import me.gordi.mineapi.core.reward.Rewards;
 import me.gordi.mineapi.core.time.Durations;
 import me.gordi.mineapi.module.afk.AfkModule;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 import java.util.List;
@@ -41,7 +43,20 @@ public final class PlaytimeModule extends ExtrasModule {
         rewards = List.copyOf(config().getStringList("rewards"));
         rewardText = Rewards.describe(plugin.rewards().parseAll(rewards, "settings/playtime.yml → rewards"), plugin.rewards().moneyAvailable());
         syncTimer("playtime", 20L * STEP_SECONDS, 20L * STEP_SECONDS, this::tick);
+        command(SubCommand.of("playtime").aliases("tiempo", "tiempoactivo")
+                .executes(this::onCommand)
+                .build());
         placeholder("playtime_", this::placeholder);
+    }
+
+    private void onCommand(CommandSender s, String[] a) {
+        if (!(s instanceof Player p)) {
+            i18n().send(s, "playtime.players-only");
+            return;
+        }
+        long sec = seconds(p.getUniqueId());
+        String next = Durations.format(Math.max(1000L, PlaytimeMath.untilNext(sec, intervalSeconds) * 1000L));
+        i18n().send(p, "playtime.status", "value", hours(sec), "next", next);
     }
 
     private void tick() {

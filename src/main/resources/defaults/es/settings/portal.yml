@@ -1,27 +1,64 @@
 # LosPerrisExtras · Portales (settings/portal.yml)
-# Activa o bloquea Nether / End / retorno al Overworld. Bypass por permiso (LuckPerms).
-# Activar: modules.portal: true · /lpa portal status|nether on|end off …
+# Solo los portales registrados funcionan. Los jugadores pueden poner obsidiana,
+# pero no encender portales nuevos. El viaje usa destinos fijos (sin 8:1).
+#
+# Flujo típico:
+#   1. Enciende el portal del spawn (con permiso de admin) y /lpa portal create spawn
+#   2. Enciende el del Nether y /lpa portal create nether_hub
+#   3. /lpa portal link spawn nether_hub
 # Guía: {{DOCS_URL}}/es/GUIA.md#portal
 
-nether:
-  enabled: true
-  deny-message: "&cEl Nether está cerrado."
-  bypass-permission: "losperris.extras.portal.nether"
+# Impide encender portales no autorizados (sílex / fuego).
+block-creation: true
+# Impide que Minecraft genere portales al viajar.
+block-auto-generation: true
+# Impide romper obsidiana / bloques de portal cerca de los oficiales.
+protect-official: true
+# Radio por defecto al registrar un portal (bloques).
+default-radius: 4
 
+# Bypass: si está OFF, el permiso losperris.extras.portal.bypass no hace nada.
+# ON = quien lo tenga puede encender, romper y viajar fuera de portales oficiales.
+# /lpa portal bypass on|off
+bypass:
+  enabled: true
+
+messages:
+  deny-create: "&cSolo el staff puede encender portales oficiales."
+  deny-use: "&cEste portal no está autorizado. Use el portal oficial."
+  deny-break: "&cNo puede romper un portal oficial."
+
+# El End sigue siendo un interruptor simple (no entra en el sistema de vínculos).
 end:
   enabled: true
   deny-message: "&cEl End está cerrado."
   bypass-permission: "losperris.extras.portal.end"
 
-overworld-from-nether:
-  enabled: true
-  deny-message: "&cNo puede volver al Overworld desde el Nether ahora."
-  bypass-permission: "losperris.extras.portal.overworld"
-
-overworld-from-end:
-  enabled: true
-  deny-message: "&cNo puede volver al Overworld desde el End ahora."
-  bypass-permission: "losperris.extras.portal.overworld"
-
-# Vacío = todos los mundos. Si lista nombres, solo aplica ahí.
+# Vacío = todos los mundos. Si lista nombres, las reglas solo aplican ahí.
 worlds: []
+
+# Portales autorizados. Se gestionan con /lpa portal create|link|remove …
+# Ejemplo (descomente o cree con comandos):
+#
+# portals:
+#   spawn:
+#     world: world
+#     x: 0.5
+#     y: 65.0
+#     z: 0.5
+#     yaw: 0.0
+#     pitch: 0.0
+#     radius: 4
+#     destination: nether_hub
+#     protect: true
+#   nether_hub:
+#     world: world_nether
+#     x: 0.5
+#     y: 65.0
+#     z: 0.5
+#     yaw: 180.0
+#     pitch: 0.0
+#     radius: 4
+#     destination: spawn
+#     protect: true
+portals: {}

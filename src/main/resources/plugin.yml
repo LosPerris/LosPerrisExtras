@@ -52,13 +52,16 @@ permissions:
     description: /lpa evolucion <jugador>|set|reset
     default: op
   losperris.portal.admin:
-    description: /lpa portal
+    description: /lpa portal (crear, vincular, encender oficiales)
     default: op
   losperris.calendar.admin:
     description: /lpa calendar
     default: op
   losperris.extras.portal.bypass:
-    description: Atraviesa portales aunque estén cerrados / Bypass closed portals
+    description: Encender / romper / viajar fuera de portales oficiales
+    default: op
+  losperris.extras.portal.end:
+    description: Usar portales del End aunque estén cerrados
     default: op
   losperris.title.staff:
     description: Da el título "Staff" de titles.yml (ejemplo de título por permiso) / Grants the example "Staff" title
