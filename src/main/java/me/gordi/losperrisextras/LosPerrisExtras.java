@@ -34,6 +34,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Set;
 
 /**
  * LosPerrisExtras: módulos opcionales sobre LosPerrisStatsAPI (misiones, evolución, títulos, rachas, tiempo de juego,
@@ -45,6 +46,12 @@ public final class LosPerrisExtras extends JavaPlugin implements ModuleHost {
 
     /** Versión mínima del núcleo: la que tiene comandos y módulos para addons. Minimum core version. */
     static final String CORE_REQUIRED = "1.6";
+
+    /**
+     * Placeholders de lang propios del addon (status de rachas/tiempo/alertas). El núcleo solo conoce los suyos;
+     * sin esta lista el arranque avisa «variable desconocida» aunque el mensaje funcione.
+     */
+    static final Set<String> EXTRA_LANG_VARS = Set.of("best", "next", "tps", "memory", "db");
 
     /** Avisos de ajustes que piden un módulo apagado (mismo formato que los del núcleo). */
     static final List<DependencyWarnings.Rule> RULES = List.of(
@@ -85,7 +92,8 @@ public final class LosPerrisExtras extends JavaPlugin implements ModuleHost {
         core = api.core();
         configs = new ExtrasConfig(this, () -> core.settings().getString("language", "es"));
         configs.prepare();
-        i18n = new I18n(this, new LangSource(), core.i18n(), v -> Variables.isKnown(VariableContext.LANG, v));
+        i18n = new I18n(this, new LangSource(), core.i18n(),
+                v -> Variables.isKnown(VariableContext.LANG, v) || EXTRA_LANG_VARS.contains(v));
         i18n.load();
         scheduler = new TaskScheduler(this);
 

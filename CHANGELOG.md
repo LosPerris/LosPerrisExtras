@@ -2,6 +2,11 @@
 
 Español: [REGISTRO_DE_CAMBIOS.md](REGISTRO_DE_CAMBIOS.md)
 
+## 1.5.1 — lang variable warnings
+
+### Fixes
+- Startup no longer warns about unknown `{best}`, `{next}`, `{tps}`, `{memory}`, `{db}` in Extras lang files (addon-local placeholders for streak/playtime/alerts status).
+
 ## 1.5 — portals, calendar Discord, docs, player commands
 
 ### Changes

@@ -2,6 +2,11 @@
 
 English: [CHANGELOG.md](CHANGELOG.md)
 
+## 1.5.1 — avisos de variables en lang
+
+### Correcciones
+- Al arrancar ya no avisa de variables desconocidas `{best}`, `{next}`, `{tps}`, `{memory}`, `{db}` en los lang de Extras (placeholders propios de rachas/tiempo/alertas).
+
 ## 1.5 — portales, Discord calendario, docs, comandos jugador
 
 ### Cambios
