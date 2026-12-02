@@ -49,11 +49,11 @@ help:
       desc: "Moderar a un jugador"
       info: "Acciones: kick, warn, mute, unmute, ban, unban, history. Todo queda en el historial."
     portal:
-      usage: "/lpa portal [status|list|create|link|unlink|remove|info|tp|bypass|end|reload]"
+      usage: "/lpa portal [status|nether|end|overworld-nether|overworld-end|list|create|link|unlink|remove|info|tp|bypass|reload]"
       desc: "Portales autorizados"
-      info: "Registra, vincula y protege portales oficiales. Bypass on/off."
+      info: "Registra, vincula y protege portales oficiales. nether|end|overworld-nether|overworld-end on|off abre o cierra; ... bypass on|off exige o no el ticket."
     calendar:
-      usage: "/lpa calendar [list|run <id>|reload]"
+      usage: "/lpa calendar [list|run <id>|sync|reload]"
       desc: "Calendario de tareas"
       info: "Lista entradas, ejecuta una a mano o recarga settings/calendar.yml."
     streak:
@@ -156,8 +156,39 @@ moderation:
   history-line: "&8{date} &c{action} &7{reason} &8(por {by})"
 
 portal:
-  usage: "&cUso: /lpa portal status|list|create <id> [radio]|link <a> <b>|unlink <id>|remove <id>|info <id>|tp <id>|bypass <on|off>|end <on|off>|reload"
+  usage: "&cUso: /lpa portal status | <nether|end|overworld-nether|overworld-end> [on|off|bypass <on|off>] | bypass <on|off> | list | create <id> [radio] | link <a> <b> | unlink <id> | remove <id> | info <id> | tp <id> | reload"
+  save-failed: "&cEl cambio se aplicó, pero no se pudo guardar settings/portal.yml (revise permisos del archivo)."
   set: "&aPortal &f{value}&a: {title}"
+  ticket-set: "&aTicket de acceso de &f{value}&a: {title}"
+  gate-info: "&7{value}: {title}"
+  names:
+    nether: "Nether"
+    end: "End"
+    overworld-nether: "Retorno desde Nether"
+    overworld-end: "Retorno desde End"
+  state:
+    open: "&aABIERTO"
+    closed: "&cCERRADO"
+    allowed: "&aPERMITIDO"
+    blocked: "&cBLOQUEADO"
+    required: "&eREQUERIDO"
+    not-required: "&7NO REQUERIDO"
+    ticket-tag: "&8(ticket requerido)"
+    active: "&aACTIVADO"
+    inactive: "&cDESACTIVADO"
+  status:
+    header: "&6======= &eLosPerrisExtras &8| &ePortales &6======="
+    nether: "&7Nether: {value}"
+    end: "&7End: {value}"
+    ticket-nether: "&7Ticket Nether: {value}"
+    ticket-end: "&7Ticket End: {value}"
+    return-nether: "&7Retorno desde Nether: {value}"
+    return-end: "&7Retorno desde End: {value}"
+    portals: "&7Portales registrados: &f{value}"
+    block-creation: "&7Bloqueo de creación: {value}"
+    block-auto: "&7Bloqueo de auto-generación: {value}"
+    protect: "&7Protección oficial: {value}"
+    bypass: "&7Bypass general (admin): {value}"
   empty: "&7No hay portales registrados. Use &f/lpa portal create <id>&7."
   list-header: "&7Portales autorizados &8({number})&7:"
   created: "&aPortal &f{value}&a registrado (radio {number}). Vincúlelo con &f/lpa portal link&a."
@@ -173,7 +204,8 @@ portal:
   reloaded: "&aPortales recargados (&f{number}&a)."
 
 calendar:
-  usage: "&cUso: /lpa calendar list | run <id> | reload"
+  usage: "&cUso: /lpa calendar list | run <id> | sync | reload"
+  synced: "&aSincronizados &f{number}&a grupos (solo comandos, sin avisos)."
   empty: "&7No hay entradas en settings/calendar.yml."
   reloaded: "&aCalendario recargado (&f{number}&a entradas)."
   missing: "&cNo existe la entrada &f{value}&c."

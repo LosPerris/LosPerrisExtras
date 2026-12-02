@@ -1,10 +1,23 @@
 # LosPerrisExtras · Calendar (settings/calendar.yml)
 # At a given time and days: message (chat / Discord) + console commands.
-# Enable: modules.calendar: true · /lpa calendar list|run <id>|reload
+# Enable: modules.calendar: true · /lpa calendar list|run <id>|sync|reload
 # Guide: {{DOCS_URL}}/en/GUIDE.md#calendar
 
 timezone: "system"
 tick-seconds: 30
+
+# true = commands run first and the announcement (chat, title, Discord) goes out ONLY if all of them worked.
+# false = old order: announce, then run. Every command is logged to the console:
+#   calendar: [id] /lpa portal nether on → ejecutado
+announce-after-commands: true
+
+# Recovery after a restart: if the server was off during an opening or closing, on start ONLY the
+# commands (no announcements) of the latest entry of each "sync-group" are run.
+# Entries that drive the same state (e.g. the portals) share one sync-group.
+# Also by hand: /lpa calendar sync
+catch-up:
+  enabled: false
+  delay-seconds: 10
 
 # Defaults (each entry may override).
 # Empty webhook = use the core settings/discord.yml webhook.
@@ -26,6 +39,27 @@ entries:
   #     discord: true
   #     discord-title: "Server closing"
   #     discord-image: "https://cdn.example.com/closing.png"
+  #
+  # Opening and closing dimensions. The calendar ONLY opens/closes; tickets (permissions) are untouched.
+  # With the ticket required, announce "for authorized players": the ticket does not allow entry out of hours.
+  # morning_open:
+  #   time: "08:00"
+  #   sync-group: dimensions
+  #   message:
+  #     chat: "&aThe Nether and the End are open for authorized players."
+  #     discord: true
+  #     discord-title: "Portals open"
+  #   commands:
+  #     - "lpa portal nether on"
+  #     - "lpa portal end on"
+  # morning_close:
+  #   time: "14:00"
+  #   sync-group: dimensions
+  #   message:
+  #     chat: "&cThe Nether and the End are now closed."
+  #   commands:
+  #     - "lpa portal nether off"
+  #     - "lpa portal end off"
   #
   # pvp_event:
   #   enabled: true

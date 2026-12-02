@@ -123,7 +123,7 @@ class EvolutionMathTest {
     }
 
     @Test
-    void bundledDefaultsGoFromVelociraptorToSpinosaurus() throws Exception {
+    void bundledDefaultsGoFromNoviceToLegend() throws Exception {
         for (String lang : new String[]{"es", "en"}) {
             String path = "defaults/" + lang + "/settings/evolution.yml";
             try (InputStream in = getClass().getClassLoader().getResourceAsStream(path)) {
@@ -131,9 +131,9 @@ class EvolutionMathTest {
                 YamlConfiguration y = YamlConfiguration.loadConfiguration(new InputStreamReader(in, StandardCharsets.UTF_8));
                 EvolutionConfig cfg = new EvolutionConfig(y, null, true);
                 assertEquals(0, cfg.warnings, lang);
-                assertEquals("velociraptor", cfg.ranks.get(0).id(), lang);
-                assertEquals("spinosaurus", cfg.ranks.get(cfg.ranks.size() - 1).id(), lang);
-                assertEquals("dinosaurios", cfg.track, lang);
+                assertEquals("novice", cfg.ranks.get(0).id(), lang);
+                assertEquals("legend", cfg.ranks.get(cfg.ranks.size() - 1).id(), lang);
+                assertEquals("ranks", cfg.track, lang);
                 assertTrue(cfg.stats().contains("blocks_broken"), lang);
             }
         }

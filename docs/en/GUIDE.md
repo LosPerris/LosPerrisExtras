@@ -51,8 +51,8 @@ Technical reference (placeholders, HTTP API): [API_REFERENCE.md](API_REFERENCE.m
 | `losperris.moderation` | `/lpa mod …` and sanction notices |
 | `losperris.alerts.notify` | In-game alerts and `/lpa alerts` |
 | `losperris.portal.admin` | Manage official portals and light them |
-| `losperris.extras.portal.bypass` | Portal bypass (only if `/lpa portal bypass` is ON) |
-| `losperris.extras.portal.end` | Use End portals when End is closed |
+| `losperris.extras.portal.bypass` | **Admin** portal bypass (only if `/lpa portal bypass` is ON; skips closing and tickets) |
+| `losperris.extras.portal.nether` / `.end` / `.overworld` | Access **tickets**: use the official portal while it is **open** (when that gate requires a ticket). They never skip closing. Nobody by default |
 | `losperris.calendar.admin` | Calendar |
 | `losperris.modules` / `.toggle` / `losperris.reload` | Modules and reload (core) |
 
@@ -259,9 +259,56 @@ Only **registered** portals work. Players may place obsidian but cannot light or
 3. Light the Nether arrival portal: `/lpa portal create nether_hub`
 4. Link: `/lpa portal link spawn nether_hub`
 
+#### Access per dimension: open/closed + ticket
+
+Each dimension is a "gate" with **two independent switches** in `settings/portal.yml`:
+
+| Gate | Command | YAML section | Controls |
+|---|---|---|---|
+| Nether | `nether` | `nether` | Entering the Nether |
+| End | `end` | `end` | Entering the End |
+| Return from Nether | `overworld-nether` | `overworld-from-nether` | Going back from the Nether to the Overworld |
+| Return from End | `overworld-end` | `overworld-from-end` | Going back from the End to the Overworld |
+
+- **Open / closed** (`enabled`, command `<gate> on|off`): driven by the calendar. **Closed = nobody gets in, not even with a ticket.** Closing always wins.
+- **Ticket** (`bypass.enabled`, command `<gate> bypass on|off`): when ON, with the gate open only holders of `bypass.permission` pass (e.g. via LuckPerms). When OFF, the open portal is public.
+
+| Gate open | Ticket required | Player has permission | Result |
+|---|---|---|---|
+| Yes | Yes | Yes | Allowed |
+| Yes | Yes | No | Denied (`bypass.deny-message`) |
+| Yes | No | Anyone | Allowed |
+| No | Anyone | Anyone | Denied (`deny-message`) |
+
+The ticket does **not** allow entering out of hours, lighting unofficial portals, breaking official ones, or skipping the fixed destination. Opening/closing never touches registered portals or their links. Closing the Nether does not stop players coming back (different gate: `overworld-nether`).
+
+```yaml
+nether:
+  enabled: true                 # open (driven by the calendar)
+  deny-message: "&cThe Nether is closed."
+  bypass:
+    enabled: true               # require ticket
+    permission: "losperris.extras.portal.nether"
+    deny-message: "&cYou do not have access to the Nether portal."
+```
+
+Grant the ticket with LuckPerms (the group is only an example): `/lp group velociraptor permission set losperris.extras.portal.nether true`. Permissions: `losperris.extras.portal.nether`, `.end`, `.overworld` (default: **nobody**, operators included).
+
+**General (admin) bypass:** `/lpa portal bypass on|off` and the global `bypass.enabled` (**off by default**). It is a different thing: with `losperris.extras.portal.bypass` it lets staff light, break and travel outside official portals and skips closing and tickets. Do not give it to players. Having `losperris.portal.admin` does **not** grant a ticket nor skip the schedule.
+
+**Upgrading from 1.5:** if `nether`/`end` in your `portal.yml` have no `bypass:` block, it is added on start with the ticket **required** (as in the template). To keep it public for now: `/lpa portal nether bypass off` and `/lpa portal end bypass off`. The old `bypass-permission` key is honored as the permission. "The permission opens a closed End" no longer exists: closing wins.
+
+#### Commands (all admin; console and calendar work too)
+
 | Command | What it does |
 |---|---|
-| `/lpa portal` / `status` | Summary: count, locks, bypass, End |
+| `/lpa portal` / `status` | Summary: Nether/End open or closed, tickets, returns, portal count, locks, protection, general bypass |
+| `/lpa portal nether on\|off` | Open/close entering the Nether (only `nether.enabled`) |
+| `/lpa portal end on\|off` | Open/close entering the End (only `end.enabled`) |
+| `/lpa portal overworld-nether on\|off` | Open/close the Nether → Overworld return |
+| `/lpa portal overworld-end on\|off` | Open/close the End → Overworld return |
+| `/lpa portal <gate> bypass on\|off` | Require the ticket of **that** gate or not (does not change opening) |
+| `/lpa portal <gate>` | Show that gate's state and ticket |
 | `/lpa portal list` | All portals |
 | `/lpa portal create <id> [radius]` | Register at **your location** |
 | `/lpa portal link <a> <b>` | Two-way fixed link |
@@ -269,9 +316,12 @@ Only **registered** portals work. Players may place obsidian but cannot light or
 | `/lpa portal remove <id>` | Unregister (does not break world blocks) |
 | `/lpa portal info <id>` | Details |
 | `/lpa portal tp <id>` | Teleport there |
-| `/lpa portal bypass on\|off` | When OFF, `portal.bypass` does **nothing** |
-| `/lpa portal end on\|off` | Toggle End portals |
+| `/lpa portal bypass on\|off` | General admin bypass (not the ticket); when OFF, `portal.bypass` does **nothing** |
 | `/lpa portal reload` | Reload YAML |
+
+Open/ticket changes apply **instantly**, are saved to `portal.yml` **only in their own block** (comments and portals untouched) and are logged: `portal: nether → ABIERTO (por CONSOLE)`.
+
+**Validation order when crossing:** 1) the source portal is registered, 2) it has a valid destination, 3) the target dimension is open, 4) the ticket is held if required, 5) travel is allowed. A registered, linked portal does **not** skip the dimension rules.
 
 <a id="calendar"></a>
 
@@ -283,7 +333,40 @@ At a given time and days: chat, title, Discord and/or console commands.
 |---|---|
 | `/lpa calendar` / `list` | List entries |
 | `/lpa calendar run <id>` | Run that entry **now** (test) |
+| `/lpa calendar sync` | Restore scheduled state: runs only the commands of the latest entry of each `sync-group` |
 | `/lpa calendar reload` | Reload YAML |
+
+#### Opening and closing dimensions (Nether / End)
+
+The calendar **only opens and closes**; it never touches tickets. Commands run as the console:
+
+```yaml
+announce-after-commands: true   # commands first; the announcement goes out only if they worked
+catch-up:
+  enabled: true                 # on start, restore the right state (see below)
+  delay-seconds: 10
+entries:
+  morning_open:
+    time: "08:00"
+    sync-group: dimensions      # entries driving the same state share a group
+    message:
+      chat: "&aNether and End are open for authorized players."
+      discord: true
+      discord-title: "Portals open"
+    commands: ["lpa portal nether on", "lpa portal end on"]
+  morning_close:
+    time: "14:00"
+    sync-group: dimensions
+    message:
+      chat: "&cNether and End are closed."
+    commands: ["lpa portal nether off", "lpa portal end off"]
+```
+
+Announce "for **authorized** players" when the ticket is on, and do not say some ranks can keep entering after closing: the ticket does not skip the schedule. With `timezone: "America/Costa_Rica"` times are local.
+
+**Console log:** every command logs `calendar: [id] /lpa portal nether on → ejecutado` (or `FALLÓ`), and the portal confirms `portal: nether → ABIERTO (por CONSOLE)`. With `announce-after-commands: true`, if a command is unknown or errors, **nothing is announced**.
+
+**Restarts outside the schedule (`catch-up`):** if the server stops at 13:00 and comes back at 15:00, the Nether would stay open. With `catch-up.enabled: true`, on start (after `delay-seconds`) **only the commands**, no announcements, of the most recent entry of each `sync-group` are run (here `morning_close`). Also by hand: `/lpa calendar sync`.
 
 ```yaml
 entries:

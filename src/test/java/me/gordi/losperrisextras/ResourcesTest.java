@@ -64,8 +64,8 @@ class ResourcesTest {
     }
 
     @Test
-    void needsCore15OrNewer() {
-        for (String v : new String[]{"1.5", "1.5.1", "1.6", "1.10-SNAPSHOT", "2.0"}) assertTrue(LosPerrisExtras.supports(v), v);
-        for (String v : new String[]{"1.4", "1.4.9", "0.9", "", "dev", null}) assertFalse(LosPerrisExtras.supports(v), v);
+    void needsCore16OrNewer() {
+        for (String v : new String[]{"1.6", "1.6.1", "1.7", "1.10-SNAPSHOT", "2.0"}) assertTrue(LosPerrisExtras.supports(v), v);
+        for (String v : new String[]{"1.5", "1.5.9", "0.9", "", "dev", null}) assertFalse(LosPerrisExtras.supports(v), v);
     }
 }

@@ -184,6 +184,32 @@ public final class ExtrasConfig {
         return yaml;
     }
 
+    /**
+     * Guarda en {@code settings/<id>.yml} solo los bloques de primer nivel indicados con los valores de {@code yaml}.
+     * El resto del archivo (comentarios, orden, otras claves) queda tal cual. Saves only the given top-level blocks.
+     *
+     * @return true si se escribió
+     */
+    public boolean saveTops(String id, YamlConfiguration yaml, String... tops) {
+        String path = ConfigLayout.SETTINGS_DIR + "/" + id + ".yml";
+        File f = file(path);
+        String tplText = template(lang(), path);
+        ConfigLayout.Doc tpl = tplText == null ? null : ConfigLayout.parse(tplText);
+        try {
+            String text = f.exists() ? Files.readString(f.toPath(), StandardCharsets.UTF_8) : tplText;
+            if (text == null) return false;
+            for (String top : tops) {
+                text = ConfigLayout.replaceTop(text, top, ConfigMigrator.topYaml(yaml, top),
+                        tpl == null ? List.of() : ConfigLayout.lead(tpl, top));
+            }
+            ConfigService.writeAtomic(f, text);
+            return true;
+        } catch (IOException e) {
+            plugin.getLogger().log(Level.WARNING, "No se pudo guardar / could not save " + path, e);
+            return false;
+        }
+    }
+
     // ------------------------------------------------------------------ utilidades
 
     /** Plantilla del JAR con {{DOCS_URL}} resuelto (o null). */

@@ -2,6 +2,21 @@
 
 English: [CHANGELOG.md](CHANGELOG.md)
 
+## 1.5.2 — control de acceso de portales, recuperación del calendario
+
+### Correcciones
+- `/lpa portal nether on|off` devolvía el mensaje de uso: el Nether no tenía interruptor. Ahora `nether`, `end`, `overworld-nether` y `overworld-end` tienen `on|off`, se aplican al instante, se guardan en `portal.yml` (solo su bloque: comentarios y portales registrados intactos) y quedan en consola.
+- Un portal registrado y vinculado ya no salta las reglas de la dimensión: origen → destino → dimensión abierta → ticket → viaje.
+- `/lpa portal status` muestra Nether/End abiertos o cerrados, tickets, retornos, nº de portales, bloqueos, protección y bypass general, con etiquetas sin ambigüedad (ACTIVADO/DESACTIVADO).
+
+### Cambios
+- **Modelo de ticket:** cada puerta tiene `bypass.enabled` + `bypass.permission` (`/lpa portal <puerta> bypass on|off`). El permiso solo permite usar el portal oficial mientras está **abierto**; el cierre manda siempre. Los permisos `losperris.extras.portal.nether|end|overworld` no los tiene nadie por defecto. Desaparece «el permiso abre el End cerrado»; la clave antigua `bypass-permission` se respeta como permiso. Sin bloque `bypass:` el ticket queda apagado (compatibilidad); la plantilla lo activa para Nether y End.
+- El bypass administrativo general queda **apagado por defecto** y separado de los tickets.
+- Volver al Overworld es su propia puerta: cerrar el Nether no deja a nadie atrapado.
+- Calendario: los comandos se ejecutan **antes** que los avisos (`announce-after-commands`), cada comando queda en consola y un comando fallido suprime el aviso; `catch-up` + `sync-group` recuperan el estado programado tras reiniciar (`/lpa calendar sync`).
+- Los textos de uso/ayuda de portal y calendar se actualizan solos.
+- Código: `PortalModule` y `CalendarModule` divididos en clases pequeñas (`PortalTravel`, `PortalProtection`, `PortalCommands`, `GateCommands`, `PortalRegistry`, `Gate`...; `CalendarEntry`, `CalendarAnnouncer`, `CalendarRunner`). Tests nuevos de la tabla de acceso y del guardado que conserva comentarios.
+
 ## 1.5.1 — avisos de variables en lang
 
 ### Correcciones

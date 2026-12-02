@@ -17,22 +17,67 @@ protect-official: true
 # Default radius when registering a portal (blocks).
 default-radius: 4
 
-# Bypass: when OFF, losperris.extras.portal.bypass does nothing.
-# ON = holders may light, break and travel outside official portals.
+# General ADMIN bypass (off by default). Unrelated to the tickets below.
+# When OFF, losperris.extras.portal.bypass does nothing.
+# ON = holders may light, break and travel outside official portals,
+# and skip each dimension's closing and ticket. Do not give it to players.
 # /lpa portal bypass on|off
 bypass:
-  enabled: true
+  enabled: false
 
 messages:
   deny-create: "&cOnly staff can light official portals."
   deny-use: "&cThis portal is not authorized. Use the official portal."
   deny-break: "&cYou cannot break an official portal."
 
-# The End stays a simple toggle (not part of the link system).
+# ── Access per dimension ───────────────────────────────────────────────────────
+# Every dimension has two independent switches:
+#   enabled        = OPEN or CLOSED (driven by the calendar: /lpa portal nether on|off).
+#                    Closed = nobody gets in, not even with a ticket. Closing always wins.
+#   bypass.enabled = require a TICKET (permission) to use the portal while it is open.
+#                    ON  = only holders of bypass.permission pass (e.g. via LuckPerms).
+#                    OFF = the open portal is public.
+#   The ticket does NOT allow entering out of hours nor creating/breaking portals.
+# Registered portals and their links never change when opening or closing.
+# Commands (console and calendar work too):
+#   /lpa portal nether on|off            /lpa portal nether bypass on|off
+#   /lpa portal end on|off               /lpa portal end bypass on|off
+#   /lpa portal overworld-nether on|off  /lpa portal overworld-nether bypass on|off
+#   /lpa portal overworld-end on|off     /lpa portal overworld-end bypass on|off
+# LuckPerms example: /lp group velociraptor permission set losperris.extras.portal.nether true
+nether:
+  enabled: true
+  deny-message: "&cThe Nether is closed."
+  bypass:
+    enabled: true
+    permission: "losperris.extras.portal.nether"
+    deny-message: "&cYou do not have access to the Nether portal."
+
 end:
   enabled: true
   deny-message: "&cThe End is closed."
-  bypass-permission: "losperris.extras.portal.end"
+  bypass:
+    enabled: true
+    permission: "losperris.extras.portal.end"
+    deny-message: "&cYou do not have access to the End portal."
+
+# Coming back from the Nether to the Overworld (official portal).
+overworld-from-nether:
+  enabled: true
+  deny-message: "&cThe return to the Overworld is closed."
+  bypass:
+    enabled: false
+    permission: "losperris.extras.portal.overworld"
+    deny-message: "&cYou do not have access to this portal."
+
+# Coming back from the End to the Overworld.
+overworld-from-end:
+  enabled: true
+  deny-message: "&cThe return to the Overworld is closed."
+  bypass:
+    enabled: false
+    permission: "losperris.extras.portal.overworld"
+    deny-message: "&cYou do not have access to this portal."
 
 # Empty = all worlds. If set, rules only apply in those world names.
 worlds: []

@@ -58,11 +58,19 @@ permissions:
     description: /lpa calendar
     default: op
   losperris.extras.portal.bypass:
-    description: Encender / romper / viajar fuera de portales oficiales
+    description: Bypass ADMIN (con bypass.enabled global ON) - enciende/rompe/viaja fuera de portales oficiales y salta cierre y ticket
     default: op
+  # Tickets de acceso: solo acreditan usar el portal OFICIAL mientras está ABIERTO. Nunca saltan el cierre.
+  # Access tickets: only allow the OFFICIAL portal while it is OPEN. They never skip the closing.
+  losperris.extras.portal.nether:
+    description: Ticket de acceso al portal del Nether (si nether.bypass.enabled)
+    default: false
   losperris.extras.portal.end:
-    description: Usar portales del End aunque estén cerrados
-    default: op
+    description: Ticket de acceso al portal del End (si end.bypass.enabled)
+    default: false
+  losperris.extras.portal.overworld:
+    description: Ticket de retorno al Overworld (si overworld-from-*.bypass.enabled)
+    default: false
   losperris.title.staff:
     description: Da el título "Staff" de titles.yml (ejemplo de título por permiso) / Grants the example "Staff" title
     default: false

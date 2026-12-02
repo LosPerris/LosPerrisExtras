@@ -17,22 +17,67 @@ protect-official: true
 # Radio por defecto al registrar un portal (bloques).
 default-radius: 4
 
-# Bypass: si está OFF, el permiso losperris.extras.portal.bypass no hace nada.
-# ON = quien lo tenga puede encender, romper y viajar fuera de portales oficiales.
+# Bypass ADMINISTRATIVO general (apagado por defecto). Nada que ver con los tickets de abajo.
+# Si está OFF, el permiso losperris.extras.portal.bypass no hace nada.
+# ON = quien lo tenga puede encender, romper y viajar fuera de portales oficiales,
+# y salta el cierre y el ticket de las dimensiones. No lo dé a jugadores.
 # /lpa portal bypass on|off
 bypass:
-  enabled: true
+  enabled: false
 
 messages:
   deny-create: "&cSolo el staff puede encender portales oficiales."
   deny-use: "&cEste portal no está autorizado. Use el portal oficial."
   deny-break: "&cNo puede romper un portal oficial."
 
-# El End sigue siendo un interruptor simple (no entra en el sistema de vínculos).
+# ── Acceso por dimensión ────────────────────────────────────────────────────────
+# Cada dimensión tiene dos interruptores independientes:
+#   enabled        = ABIERTA o CERRADA (lo controla el calendario: /lpa portal nether on|off).
+#                    Cerrada = no entra nadie, ni con ticket. El cierre manda siempre.
+#   bypass.enabled = exigir TICKET (permiso) para usar el portal mientras está abierta.
+#                    ON  = solo pasa quien tenga bypass.permission (p. ej. con LuckPerms).
+#                    OFF = el portal abierto es público.
+#   El ticket NO permite entrar fuera de horario ni crear/romper portales.
+# Los portales registrados y sus vínculos no cambian al abrir o cerrar.
+# Comandos (también desde consola y calendario):
+#   /lpa portal nether on|off            /lpa portal nether bypass on|off
+#   /lpa portal end on|off               /lpa portal end bypass on|off
+#   /lpa portal overworld-nether on|off  /lpa portal overworld-nether bypass on|off
+#   /lpa portal overworld-end on|off     /lpa portal overworld-end bypass on|off
+# Ejemplo LuckPerms: /lp group velociraptor permission set losperris.extras.portal.nether true
+nether:
+  enabled: true
+  deny-message: "&cEl Nether está cerrado."
+  bypass:
+    enabled: true
+    permission: "losperris.extras.portal.nether"
+    deny-message: "&cNo tienes acceso al portal del Nether."
+
 end:
   enabled: true
   deny-message: "&cEl End está cerrado."
-  bypass-permission: "losperris.extras.portal.end"
+  bypass:
+    enabled: true
+    permission: "losperris.extras.portal.end"
+    deny-message: "&cNo tienes acceso al portal del End."
+
+# Volver del Nether al Overworld (Overworld ↔ Nether por portal oficial).
+overworld-from-nether:
+  enabled: true
+  deny-message: "&cEl retorno al Overworld está cerrado."
+  bypass:
+    enabled: false
+    permission: "losperris.extras.portal.overworld"
+    deny-message: "&cNo tienes acceso a este portal."
+
+# Volver del End al Overworld.
+overworld-from-end:
+  enabled: true
+  deny-message: "&cEl retorno al Overworld está cerrado."
+  bypass:
+    enabled: false
+    permission: "losperris.extras.portal.overworld"
+    deny-message: "&cNo tienes acceso a este portal."
 
 # Vacío = todos los mundos. Si lista nombres, las reglas solo aplican ahí.
 worlds: []

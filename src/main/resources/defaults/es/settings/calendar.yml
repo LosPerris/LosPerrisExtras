@@ -1,10 +1,23 @@
 # LosPerrisExtras · Calendario (settings/calendar.yml)
 # A una hora y días: mensaje (chat / Discord) + comandos de consola.
-# Activar: modules.calendar: true · /lpa calendar list|run <id>|reload
+# Activar: modules.calendar: true · /lpa calendar list|run <id>|sync|reload
 # Guía: {{DOCS_URL}}/es/GUIA.md#calendar
 
 timezone: "system"
 tick-seconds: 30
+
+# true = primero se ejecutan los comandos y SOLO si todos funcionan se anuncia (chat, título, Discord).
+# false = orden antiguo: se anuncia y luego se ejecutan. Cada comando queda en la consola:
+#   calendar: [id] /lpa portal nether on → ejecutado
+announce-after-commands: true
+
+# Recuperación tras reiniciar: si el servidor estuvo apagado durante una apertura o un cierre,
+# al arrancar se ejecutan SOLO los comandos (sin avisos) de la última entrada de cada «sync-group».
+# Cada entrada que controle el mismo estado (p. ej. los portales) comparte un sync-group.
+# También a mano: /lpa calendar sync
+catch-up:
+  enabled: false
+  delay-seconds: 10
 
 # Valores por defecto (cada entrada puede poner los suyos).
 # webhook vacío = usa el de settings/discord.yml del núcleo.
@@ -26,6 +39,27 @@ entries:
   #     discord: true
   #     discord-title: "Cierre del servidor"
   #     discord-image: "https://cdn.ejemplo.com/cierre.png"
+  #
+  # Apertura y cierre de dimensiones. El calendario SOLO abre/cierra; los tickets (permisos) no se tocan.
+  # Con ticket exigido, anuncie «para jugadores autorizados»: el ticket no permite entrar fuera de horario.
+  # apertura_manana:
+  #   time: "08:00"
+  #   sync-group: dimensiones
+  #   message:
+  #     chat: "&aEl Nether y el End están abiertos para los jugadores autorizados."
+  #     discord: true
+  #     discord-title: "Portales abiertos"
+  #   commands:
+  #     - "lpa portal nether on"
+  #     - "lpa portal end on"
+  # cierre_manana:
+  #   time: "14:00"
+  #   sync-group: dimensiones
+  #   message:
+  #     chat: "&cEl Nether y el End han cerrado."
+  #   commands:
+  #     - "lpa portal nether off"
+  #     - "lpa portal end off"
   #
   # evento_pvp:
   #   enabled: true

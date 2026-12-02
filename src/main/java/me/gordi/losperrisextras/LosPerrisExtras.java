@@ -53,6 +53,14 @@ public final class LosPerrisExtras extends JavaPlugin implements ModuleHost {
      */
     static final Set<String> EXTRA_LANG_VARS = Set.of("best", "next", "tps", "memory", "db");
 
+    /** Clave de lang → palabra que debe contener su texto actual (si no, el archivo es de una versión anterior). */
+    static final java.util.Map<String, String> HELP_MARKERS = java.util.Map.of(
+            "portal.usage", "overworld-nether",
+            "help.cmd.portal.usage", "overworld-nether",
+            "help.cmd.portal.info", "overworld-nether",
+            "calendar.usage", "sync",
+            "help.cmd.calendar.usage", "sync");
+
     /** Avisos de ajustes que piden un módulo apagado (mismo formato que los del núcleo). */
     static final List<DependencyWarnings.Rule> RULES = List.of(
             new DependencyWarnings.Rule("seasons", "announce.discord", "discord-webhook", true),
@@ -192,15 +200,34 @@ public final class LosPerrisExtras extends JavaPlugin implements ModuleHost {
             }
             YamlConfiguration defaults = resource(path);
             List<String> added = ConfigMigrator.mergeDefaults(yaml, defaults, List.of());
-            if (!added.isEmpty()) {
+            List<String> refreshed = refreshHelp(yaml, defaults);
+            if (!added.isEmpty() || !refreshed.isEmpty()) {
                 try {
                     yaml.save(file);
-                    getLogger().info(path + ": claves nuevas añadidas / new keys: " + String.join(", ", added));
+                    if (!added.isEmpty()) getLogger().info(path + ": claves nuevas añadidas / new keys: " + String.join(", ", added));
+                    if (!refreshed.isEmpty()) getLogger().info(path + ": textos de ayuda actualizados a los comandos actuales / help texts refreshed: " + String.join(", ", refreshed));
                 } catch (IOException e) {
                     getLogger().warning("No se pudo guardar " + path + ": " + e.getMessage());
                 }
             }
             return yaml;
+        }
+
+        /**
+         * Los textos de uso/ayuda de portal y calendar deben listar los comandos reales. Si el archivo del servidor
+         * trae una versión anterior (sin la palabra que identifica la actual), se repone el texto del JAR.
+         */
+        private List<String> refreshHelp(YamlConfiguration yaml, YamlConfiguration defaults) {
+            List<String> done = new java.util.ArrayList<>();
+            for (var e : HELP_MARKERS.entrySet()) {
+                String key = e.getKey();
+                if (!yaml.isString(key) || !defaults.isString(key)) continue;
+                if (!yaml.getString(key).contains(e.getValue())) {
+                    yaml.set(key, defaults.getString(key));
+                    done.add(key);
+                }
+            }
+            return done;
         }
 
         @Override

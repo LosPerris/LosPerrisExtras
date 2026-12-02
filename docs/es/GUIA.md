@@ -51,8 +51,8 @@ Referencia técnica (placeholders, API HTTP): [API_REFERENCE.md](API_REFERENCE.m
 | `losperris.moderation` | `/lpa mod …` y avisos de sanciones |
 | `losperris.alerts.notify` | Recibir alertas in-game y `/lpa alerts` |
 | `losperris.portal.admin` | Gestionar portales oficiales y encenderlos |
-| `losperris.extras.portal.bypass` | Bypass de portales (solo si `/lpa portal bypass` está ON) |
-| `losperris.extras.portal.end` | Usar End aunque esté cerrado |
+| `losperris.extras.portal.bypass` | Bypass **admin** de portales (solo si `/lpa portal bypass` está ON; salta cierre y ticket) |
+| `losperris.extras.portal.nether` / `.end` / `.overworld` | **Tickets** de acceso: usar el portal oficial mientras está **abierto** (si esa puerta exige ticket). No saltan el cierre. Por defecto nadie |
 | `losperris.calendar.admin` | Calendario |
 | `losperris.modules` / `.toggle` / `losperris.reload` | Módulos y reload (núcleo) |
 
@@ -312,11 +312,56 @@ Solo funcionan los portales **registrados**. Los jugadores pueden poner obsidian
 4. Vincúlelos: `/lpa portal link spawn nether_hub`
 5. Pruebe: al entrar en spawn → llega a `nether_hub`; al volver → spawn.
 
-#### Comandos (todos admin)
+#### Acceso por dimensión: abierto/cerrado + ticket
+
+Cada dimensión es una «puerta» con **dos interruptores independientes** en `settings/portal.yml`:
+
+| Puerta | Comando | Sección YAML | Qué controla |
+|---|---|---|---|
+| Nether | `nether` | `nether` | Entrar al Nether |
+| End | `end` | `end` | Entrar al End |
+| Retorno del Nether | `overworld-nether` | `overworld-from-nether` | Volver del Nether al Overworld |
+| Retorno del End | `overworld-end` | `overworld-from-end` | Volver del End al Overworld |
+
+- **Abierta / cerrada** (`enabled`, comando `<puerta> on|off`): la maneja el calendario. **Cerrada = no entra nadie, ni con ticket.** El cierre manda siempre.
+- **Ticket** (`bypass.enabled`, comando `<puerta> bypass on|off`): si está ON, con la puerta abierta solo pasa quien tenga el permiso `bypass.permission` (p. ej. con LuckPerms). Si está OFF, el portal abierto es público.
+
+| Puerta abierta | Ticket exigido | Jugador con permiso | Resultado |
+|---|---|---|---|
+| Sí | Sí | Sí | Pasa |
+| Sí | Sí | No | Denegado (`bypass.deny-message`) |
+| Sí | No | Cualquiera | Pasa |
+| No | Cualquiera | Cualquiera | Denegado (`deny-message`) |
+
+El ticket **no** permite entrar fuera de horario, ni encender portales no oficiales, ni romper los oficiales, ni saltarse el destino fijo. Abrir o cerrar **no toca** los portales registrados ni sus vínculos. Cerrar el Nether no impide volver al Overworld (es otra puerta: `overworld-nether`).
+
+```yaml
+nether:
+  enabled: true                 # abierta (la maneja el calendario)
+  deny-message: "&cEl Nether está cerrado."
+  bypass:
+    enabled: true               # exigir ticket
+    permission: "losperris.extras.portal.nether"
+    deny-message: "&cNo tienes acceso al portal del Nether."
+```
+
+Dar el ticket con LuckPerms (el grupo es solo un ejemplo): `/lp group velociraptor permission set losperris.extras.portal.nether true`. Permisos: `losperris.extras.portal.nether`, `.end` y `.overworld` (por defecto **nadie**, ni los operadores).
+
+**Bypass general (admin):** `/lpa portal bypass on|off` y `bypass.enabled` global (**apagado por defecto**). Es otra cosa: con el permiso `losperris.extras.portal.bypass` permite encender, romper y viajar fuera de portales oficiales y salta cierre y ticket. No lo dé a jugadores. Tener `losperris.portal.admin` **no** da ticket ni salta el horario.
+
+**Actualizar desde la 1.5:** si su `portal.yml` no tiene `bypass:` dentro de `nether`/`end`, se añade al arrancar con el ticket **activado** (como en la plantilla). Si no quiere exigir ticket todavía: `/lpa portal nether bypass off` y `/lpa portal end bypass off`. La clave antigua `bypass-permission` se respeta como permiso. Ya **no** existe «el permiso abre el End cerrado»: el cierre manda.
+
+#### Comandos (todos admin; también desde la consola y el calendario)
 
 | Comando | Qué hace |
 |---|---|
-| `/lpa portal` / `status` | Resumen: nº de portales, bloqueos, bypass, End |
+| `/lpa portal` / `status` | Resumen: Nether/End abiertos o cerrados, tickets, retornos, nº de portales, bloqueos, protección y bypass general |
+| `/lpa portal nether on\|off` | Abre o cierra la entrada al Nether (solo `nether.enabled`) |
+| `/lpa portal end on\|off` | Abre o cierra la entrada al End (solo `end.enabled`) |
+| `/lpa portal overworld-nether on\|off` | Abre o cierra el retorno Nether → Overworld |
+| `/lpa portal overworld-end on\|off` | Abre o cierra el retorno End → Overworld |
+| `/lpa portal <puerta> bypass on\|off` | Exige o no el ticket de **esa** puerta (no cambia su apertura) |
+| `/lpa portal <puerta>` | Muestra el estado y el ticket de esa puerta |
 | `/lpa portal list` | Lista ids, mundo, coords y destino |
 | `/lpa portal create <id> [radio]` | Registra un portal en **su posición** (radio por defecto = `default-radius`) |
 | `/lpa portal link <a> <b>` | Vincula ida y vuelta (destino fijo) |
@@ -324,11 +369,14 @@ Solo funcionan los portales **registrados**. Los jugadores pueden poner obsidian
 | `/lpa portal remove <id>` | Elimina el registro (no rompe bloques del mundo) |
 | `/lpa portal info <id>` | Detalle de un portal |
 | `/lpa portal tp <id>` | Se teletransporta a ese portal |
-| `/lpa portal bypass on\|off` | Si OFF, el permiso `portal.bypass` **no hace nada** |
-| `/lpa portal end on\|off` | Abre o cierra portales del End |
+| `/lpa portal bypass on\|off` | Bypass general de admin (no es el ticket); si OFF, `portal.bypass` **no hace nada** |
 | `/lpa portal reload` | Recarga `settings/portal.yml` |
 
+Los cambios de apertura y ticket se aplican **al instante**, se guardan en `portal.yml` **solo en su bloque** (comentarios y portales intactos) y quedan en la consola: `portal: nether → ABIERTO (por CONSOLE)`.
+
 **Protección:** con `protect-official: true`, los jugadores sin admin/bypass no rompen obsidiana/`NETHER_PORTAL` cerca de un portal registrado.
+
+**Orden de validación al cruzar:** 1) el portal de origen está registrado, 2) tiene destino válido, 3) la dimensión de destino está abierta, 4) hay ticket si se exige, 5) se permite el viaje. Un portal registrado y vinculado **no** salta las restricciones de la dimensión.
 
 <a id="calendar"></a>
 
@@ -346,7 +394,40 @@ A una hora y días: mensaje de chat, título en pantalla, Discord y/o comandos d
 |---|---|
 | `/lpa calendar` / `list` | Lista entradas (id, hora, on/off, si usa Discord) |
 | `/lpa calendar run <id>` | Ejecuta esa entrada **ahora** (prueba) |
+| `/lpa calendar sync` | Recupera el estado programado: ejecuta solo los comandos de la última entrada de cada `sync-group` |
 | `/lpa calendar reload` | Recarga el YAML |
+
+#### Abrir y cerrar dimensiones (Nether / End)
+
+El calendario **solo abre y cierra**; no toca los tickets. Los comandos se ejecutan con la consola:
+
+```yaml
+announce-after-commands: true   # primero los comandos; el aviso sale solo si funcionaron
+catch-up:
+  enabled: true                 # al arrancar, recupera el estado correcto (ver abajo)
+  delay-seconds: 10
+entries:
+  apertura_manana:
+    time: "08:00"
+    sync-group: dimensiones     # entradas que gobiernan el mismo estado comparten grupo
+    message:
+      chat: "&aNether y End abiertos para los jugadores autorizados."
+      discord: true
+      discord-title: "Portales abiertos"
+    commands: ["lpa portal nether on", "lpa portal end on"]
+  cierre_manana:
+    time: "14:00"
+    sync-group: dimensiones
+    message:
+      chat: "&cNether y End cerrados."
+    commands: ["lpa portal nether off", "lpa portal end off"]
+```
+
+Anuncie «para los jugadores **autorizados**» cuando el ticket esté activo, y no diga que unos rangos pueden seguir entrando tras el cierre: el ticket no salta el horario. Con `timezone: "America/Costa_Rica"` las horas son locales.
+
+**Registro en consola:** cada comando deja `calendar: [id] /lpa portal nether on → ejecutado` (o `FALLÓ`), y el portal confirma `portal: nether → ABIERTO (por CONSOLE)`. Con `announce-after-commands: true`, si un comando no existe o da error, **no se anuncia**.
+
+**Reinicios fuera de horario (`catch-up`):** si el servidor se apaga a las 13:00 y vuelve a las 15:00, el Nether se quedaría abierto. Con `catch-up.enabled: true`, al arrancar (tras `delay-seconds`) se ejecutan **solo los comandos**, sin avisos, de la entrada más reciente de cada `sync-group` (aquí `cierre_manana`). También a mano: `/lpa calendar sync`.
 
 #### Cómo configurar una entrada
 

@@ -2,6 +2,21 @@
 
 Español: [REGISTRO_DE_CAMBIOS.md](REGISTRO_DE_CAMBIOS.md)
 
+## 1.5.2 — portal access control, calendar recovery
+
+### Fixes
+- `/lpa portal nether on|off` returned the usage message: the Nether had no switch at all. Now `nether`, `end`, `overworld-nether` and `overworld-end` each have `on|off`, applied instantly, saved to `portal.yml` (only their own block: comments and registered portals untouched) and logged.
+- Registered, linked portals no longer skip the dimension rules: validation order is source portal → destination → dimension open → ticket → travel.
+- `/lpa portal status` now shows Nether/End open or closed, tickets, returns, portal count, creation/auto-gen blocks, protection and general bypass, with unambiguous labels (ENABLED/DISABLED).
+
+### Changes
+- **Ticket model:** each gate has `bypass.enabled` + `bypass.permission` (`/lpa portal <gate> bypass on|off`). The permission only allows using the official portal while it is **open**; closing always wins. Permissions `losperris.extras.portal.nether|end|overworld` default to nobody. The old `end` "permission opens a closed End" is gone; legacy `bypass-permission` is honored as the permission. Without a `bypass:` block the ticket stays off (compatibility); the bundled template turns it on for Nether and End.
+- The general admin bypass is now **off by default** and separate from tickets.
+- Returning to the Overworld is its own gate: closing the Nether does not trap players.
+- Calendar: commands run **before** announcements (`announce-after-commands`), every command is logged, a failed command suppresses the announcement; `catch-up` + `sync-group` restore the scheduled state after a restart (`/lpa calendar sync`).
+- Lang help/usage texts for portal and calendar refresh themselves on update.
+- Code: `PortalModule` and `CalendarModule` split into small classes (`PortalTravel`, `PortalProtection`, `PortalCommands`, `GateCommands`, `PortalRegistry`, `Gate`...; `CalendarEntry`, `CalendarAnnouncer`, `CalendarRunner`). New tests for the access table and comment-preserving saves.
+
 ## 1.5.1 — lang variable warnings
 
 ### Fixes
