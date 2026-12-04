@@ -33,6 +33,7 @@ public final class ExtrasCatalog implements CatalogView {
         mod("alerts", STAFF, List.of("alerts"), List.of(ExtrasPerms.ALERTS_NOTIFY), null);
         mod("portal", STAFF, List.of("portal"), List.of(ExtrasPerms.PORTAL_ADMIN), null);
         mod("calendar", STAFF, List.of("calendar"), List.of(ExtrasPerms.CALENDAR_ADMIN), null);
+        mod("sandbox", STAFF, List.of("sandbox"), List.of(ExtrasPerms.SANDBOX_ADMIN), null);
 
         help("quests", "quests", null, false, "/lpa quests");
         help("evolution", "evolution", null, false, "/lpa evolucion");
@@ -51,6 +52,7 @@ public final class ExtrasCatalog implements CatalogView {
         help("alerts", "alerts", ExtrasPerms.ALERTS_NOTIFY, true, "/lpa alerts");
         help("portal", "portal", ExtrasPerms.PORTAL_ADMIN, true, "/lpa portal ");
         help("calendar", "calendar", ExtrasPerms.CALENDAR_ADMIN, true, "/lpa calendar ");
+        help("sandbox", "sandbox", ExtrasPerms.SANDBOX_ADMIN, true, "/lpa sandbox ");
     }
 
     public static final ExtrasCatalog INSTANCE = new ExtrasCatalog();

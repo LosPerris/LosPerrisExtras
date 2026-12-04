@@ -56,6 +56,10 @@ help:
       usage: "/lpa calendar [list|run <id>|sync|reload]"
       desc: "Calendario de tareas"
       info: "Lista entradas, ejecuta una a mano o recarga settings/calendar.yml."
+    sandbox:
+      usage: "/lpa sandbox [list|<jugador|@a> [on|off]|probe [on|off]|reload]"
+      desc: "Sandbox creativo limitado"
+      info: "Activa o quita el sandbox a un jugador (creativo con inventario vacío y límites; su inventario real vuelve al salir). probe muestra qué inventarios abren los mods."
     streak:
       usage: "/lpa streak"
       desc: "Su racha de conexión"
@@ -210,6 +214,33 @@ calendar:
   reloaded: "&aCalendario recargado (&f{number}&a entradas)."
   missing: "&cNo existe la entrada &f{value}&c."
   ran: "&aEjecutada la entrada &f{value}&a."
+
+sandbox:
+  usage: "&cUso: /lpa sandbox list | <jugador|@a> [on|off] | probe [on|off] | reload"
+  entered: "&a🧪 Sandbox activado: tienes creativo con límites. Tu inventario real está guardado y vuelve al salir."
+  left: "&e🧪 Sandbox terminado. Tu inventario fue restaurado."
+  recovered: "&aSe cerró un sandbox que había quedado abierto y tu inventario fue restaurado."
+  on: "&aSandbox activado a &f{player}&a."
+  off: "&eSandbox quitado a &f{player}&e."
+  already: "&e{player} ya está en sandbox."
+  not-in: "&e{player} no está en sandbox."
+  none: "&7Nadie está en sandbox."
+  list-header: "&7En sandbox &8({count})&7:"
+  reloaded: "&aSandbox recargado (&f{count}&a en sandbox)."
+  backup-failed: "&cNo se pudo guardar la copia del inventario de {player}; no se activó el sandbox."
+  no-moderator: "&cNo hay moderadores conectados: no se puede activar el sandbox (require-moderator-online)."
+  no-moderator-ended: "&e🧪 Sandbox terminado: no hay moderadores conectados. Tu inventario fue restaurado."
+  probe-on: "&aProbe activado: se registra qué inventarios se abren (consola y chat de moderadores)."
+  probe-off: "&eProbe desactivado."
+  denied-container: "&cNo puedes abrir inventarios ni contenedores en sandbox."
+  denied-item: "&cEse objeto no está permitido en sandbox."
+  denied-mod: "&cLos objetos, bloques y entidades de mods no están permitidos en sandbox."
+  denied-egg: "&cNo puedes usar huevos de aparición en sandbox."
+  denied-entity: "&cNo puedes interactuar con eso en sandbox."
+  denied-drop: "&cNo puedes tirar objetos en sandbox."
+  denied-pvp: "&cNo puedes atacar a jugadores en sandbox."
+  denied-command: "&cEse comando no está permitido en sandbox."
+  denied-world: "&cNo puedes ir al mundo &f{world}&c en sandbox."
 
 alerts:
   tps: "TPS bajo: {value} (umbral {threshold})"
@@ -419,3 +450,6 @@ module-info:
   calendar:
     name: "Calendario"
     desc: "Ejecuta mensajes y comandos de consola a horas programadas."
+  sandbox:
+    name: "Sandbox"
+    desc: "Creativo limitado para los jugadores que active un moderador; cubre los inventarios de mods."

@@ -1,0 +1,113 @@
+# LosPerrisExtras · Sandbox (settings/sandbox.yml)
+# A moderator enables the sandbox for a player: they switch to creative with an EMPTY inventory (their real inventory
+# is stored and comes back untouched on exit), with limited permissions. Use it to test builds or take items from the
+# creative inventory without risking the world or other players' items.
+# Enable: modules.sandbox: true · /lpa sandbox <player|@a> [on|off] · /lpa sandbox list|probe|reload
+# Guide: {{DOCS_URL}}/en/GUIDE.md#sandbox
+
+# The sandbox only works while a moderator (permission losperris.sandbox.admin) is online and outside the sandbox.
+# When the last one leaves, everybody exits the sandbox (checked every 5 s).
+require-moderator-online: true
+
+# true = when the player disconnects they leave the sandbox and get their inventory back. false = stays in sandbox on return.
+end-on-quit: true
+
+# true = on server shutdown or reload, anyone still in sandbox gets their inventory back.
+restore-on-disable: true
+
+# Glowing effect so everyone can see who is in the sandbox.
+glow: true
+
+# Worlds where being in the sandbox is allowed (empty = all). Teleporting to another world is blocked.
+allowed-worlds: []
+
+# Logs to the console (and moderator chat) every inventory that is opened, with its type, class and title.
+# Use it with a moderator OUTSIDE the sandbox opening one backpack of each mod to learn what it uses. Toggle live with
+# /lpa sandbox probe on|off.
+probe: false
+
+restrictions:
+  # ---- Inventories and containers (covers mod backpacks and chests) -------------------------------------------
+  # true = every inventory NOT in the list below is blocked by default. A new mod is blocked automatically.
+  containers: true
+  # Allowed types (InventoryType). Mod backpacks usually show up as CHEST, SHULKER_BOX or another type:
+  # do NOT add them here. Only the player's own inventory and the creative menu:
+  allowed-inventories: [PLAYER, CRAFTING, CREATIVE]
+
+  # ---- Items, blocks and entities -----------------------------------------------------------------------------
+  # true = blocks EVERY item, block and entity that is not from Minecraft (namespace other than "minecraft").
+  # So no mod backpack or machine can be taken, placed or used even when we do not know its name.
+  modded-items: true
+  # Mods (namespace, e.g. "create") whose content IS allowed.
+  allowed-mods: []
+  # Extra patterns (* = any text). Matched against the name (CHEST) and the id (minecraft:chest).
+  deny-items:
+    - "*BACKPACK*"
+    - "*BAG*"
+    - "*POUCH*"
+    - "*SATCHEL*"
+    - "*SHULKER_BOX*"
+    - CHEST
+    - "*_CHEST"
+    - "CHEST_*"
+    - "*CHEST_BOAT"
+    - "*BARREL*"
+    - "*CRATE*"
+    - "*DRAWER*"
+    - HOPPER
+    - DROPPER
+    - DISPENSER
+    - FURNACE
+    - BLAST_FURNACE
+    - SMOKER
+    - BREWING_STAND
+    - LECTERN
+    - CHISELED_BOOKSHELF
+    - DECORATED_POT
+    - JUKEBOX
+    - BUNDLE
+    - TNT
+    - END_CRYSTAL
+    - COMMAND_BLOCK
+    - CHAIN_COMMAND_BLOCK
+    - REPEATING_COMMAND_BLOCK
+    - COMMAND_BLOCK_MINECART
+    - STRUCTURE_BLOCK
+    - STRUCTURE_VOID
+    - JIGSAW
+    - BARRIER
+    - LIGHT
+    - DEBUG_STICK
+    - KNOWLEDGE_BOOK
+  deny-entities:
+    - ITEM_FRAME
+    - GLOW_ITEM_FRAME
+    - ARMOR_STAND
+    - "*CHEST_BOAT"
+    - CHEST_MINECART
+    - HOPPER_MINECART
+    - FURNACE_MINECART
+    - TNT_MINECART
+    - ALLAY
+  # true = rejects items that carry a block with data (chests, signs, filled heads, etc.).
+  block-entity-items: true
+  spawn-eggs: true
+
+  # ---- Actions -------------------------------------------------------------------------------------------------
+  drop-items: true
+  pickup-items: true
+  pvp: true
+  # Commands they cannot use in the sandbox (no slash, no namespace). Example: [home, tpa, warp, back]
+  blocked-commands: []
+
+# Permissions while the sandbox lasts (removed on exit). true = grant, false = deny.
+# Complements the restrictions: to give or take permissions of a specific plugin.
+permissions:
+  grant: []
+  deny: []
+
+# Console commands on enter and on exit. Variables: {player}, {uuid}.
+# LuckPerms example: on-enter: ["lp user {player} parent add sandbox"], on-exit: ["lp user {player} parent remove sandbox"]
+commands:
+  on-enter: []
+  on-exit: []

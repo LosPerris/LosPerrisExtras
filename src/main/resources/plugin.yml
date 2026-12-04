@@ -2,7 +2,7 @@ name: LosPerrisExtras
 version: ${project.version}
 main: me.gordi.losperrisextras.LosPerrisExtras
 api-version: 1.20
-description: "Addon de LosPerrisStatsAPI: misiones, evolución, títulos, rachas, temporadas, eventos, hologramas, moderación, alertas, portales y calendario"
+description: "Addon de LosPerrisStatsAPI: misiones, evolución, títulos, rachas, temporadas, eventos, hologramas, moderación, alertas, portales, calendario y sandbox"
 authors: [ponss]
 website: https://losperris.site
 depend: [LosPerrisStatsAPI]
@@ -30,6 +30,7 @@ permissions:
       losperris.evolution.admin: true
       losperris.portal.admin: true
       losperris.calendar.admin: true
+      losperris.sandbox.admin: true
   losperris.seasons.admin:
     description: /lpa season end|rename
     default: op
@@ -70,6 +71,23 @@ permissions:
     default: false
   losperris.extras.portal.overworld:
     description: Ticket de retorno al Overworld (si overworld-from-*.bypass.enabled)
+    default: false
+  losperris.sandbox.admin:
+    description: /lpa sandbox (activar el sandbox a jugadores) / enable sandbox for players
+    default: op
+  # Saltan UNA restricción concreta del sandbox. Dar solo a quien deba tenerla.
+  # Each skips ONE sandbox restriction. Grant sparingly.
+  losperris.sandbox.containers:
+    description: Puede abrir contenedores (cofres, mochilas de mods...) dentro del sandbox
+    default: false
+  losperris.sandbox.dropitems:
+    description: Puede tirar objetos dentro del sandbox
+    default: false
+  losperris.sandbox.spawneggs:
+    description: Puede usar huevos de aparición dentro del sandbox
+    default: false
+  losperris.sandbox.mods:
+    description: Puede usar objetos, bloques y entidades de mods dentro del sandbox
     default: false
   losperris.title.staff:
     description: Da el título "Staff" de titles.yml (ejemplo de título por permiso) / Grants the example "Staff" title

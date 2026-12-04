@@ -1,0 +1,113 @@
+# LosPerrisExtras · Sandbox (settings/sandbox.yml)
+# Un moderador activa el sandbox a un jugador: pasa a creativo con el inventario VACÍO (su inventario real queda
+# guardado y vuelve intacto al salir), con permisos limitados. Sirve para probar construcciones o sacar objetos del
+# inventario creativo sin riesgo para el mundo ni para los objetos de otros.
+# Activar: modules.sandbox: true · /lpa sandbox <jugador|@a> [on|off] · /lpa sandbox list|probe|reload
+# Guía: {{DOCS_URL}}/es/GUIA.md#sandbox
+
+# El sandbox solo funciona mientras haya un moderador (permiso losperris.sandbox.admin) conectado y fuera del sandbox.
+# Si el último se desconecta, todos salen del sandbox (se revisa cada 5 s).
+require-moderator-online: true
+
+# true = al desconectarse el jugador sale del sandbox y recupera su inventario. false = sigue en sandbox al volver.
+end-on-quit: true
+
+# true = al apagar o recargar el servidor, quien siga en sandbox recupera su inventario.
+restore-on-disable: true
+
+# Brillo (efecto glowing) para que todos vean quién está en sandbox.
+glow: true
+
+# Mundos donde se permite estar (vacío = todos). Teletransportarse a otro mundo queda bloqueado.
+allowed-worlds: []
+
+# Registra en consola (y al chat de los moderadores) cada inventario que se abre, con su tipo, clase y título.
+# Úselo con un moderador FUERA del sandbox abriendo una mochila de cada mod para saber qué usa. Se cambia en vivo con
+# /lpa sandbox probe on|off.
+probe: false
+
+restrictions:
+  # ---- Inventarios y contenedores (cubre las mochilas y baúles de mods) -----------------------------------------
+  # true = por defecto SE BLOQUEA todo inventario que no esté en la lista de abajo. Un mod nuevo queda bloqueado solo.
+  containers: true
+  # Tipos permitidos (InventoryType). Las mochilas de mods suelen aparecer como CHEST, SHULKER_BOX u otro tipo:
+  # NO los añada aquí. Solo el propio inventario del jugador y el menú creativo:
+  allowed-inventories: [PLAYER, CRAFTING, CREATIVE]
+
+  # ---- Objetos, bloques y entidades -----------------------------------------------------------------------------
+  # true = bloquea TODO objeto, bloque y entidad que no sea de Minecraft (espacio de nombres distinto de «minecraft»).
+  # Así ninguna mochila ni máquina de mods se puede sacar, colocar ni usar aunque no conozcamos su nombre.
+  modded-items: true
+  # Mods (espacio de nombres, p. ej. «create») cuyo contenido SÍ se permite.
+  allowed-mods: []
+  # Patrones extra (* = cualquier texto). Se comparan con el nombre (CHEST) y con el id (minecraft:chest).
+  deny-items:
+    - "*BACKPACK*"
+    - "*BAG*"
+    - "*POUCH*"
+    - "*SATCHEL*"
+    - "*SHULKER_BOX*"
+    - CHEST
+    - "*_CHEST"
+    - "CHEST_*"
+    - "*CHEST_BOAT"
+    - "*BARREL*"
+    - "*CRATE*"
+    - "*DRAWER*"
+    - HOPPER
+    - DROPPER
+    - DISPENSER
+    - FURNACE
+    - BLAST_FURNACE
+    - SMOKER
+    - BREWING_STAND
+    - LECTERN
+    - CHISELED_BOOKSHELF
+    - DECORATED_POT
+    - JUKEBOX
+    - BUNDLE
+    - TNT
+    - END_CRYSTAL
+    - COMMAND_BLOCK
+    - CHAIN_COMMAND_BLOCK
+    - REPEATING_COMMAND_BLOCK
+    - COMMAND_BLOCK_MINECART
+    - STRUCTURE_BLOCK
+    - STRUCTURE_VOID
+    - JIGSAW
+    - BARRIER
+    - LIGHT
+    - DEBUG_STICK
+    - KNOWLEDGE_BOOK
+  deny-entities:
+    - ITEM_FRAME
+    - GLOW_ITEM_FRAME
+    - ARMOR_STAND
+    - "*CHEST_BOAT"
+    - CHEST_MINECART
+    - HOPPER_MINECART
+    - FURNACE_MINECART
+    - TNT_MINECART
+    - ALLAY
+  # true = rechaza los objetos que traen un bloque con datos (cofres, carteles, cabezas con contenido, etc.).
+  block-entity-items: true
+  spawn-eggs: true
+
+  # ---- Acciones --------------------------------------------------------------------------------------------------
+  drop-items: true
+  pickup-items: true
+  pvp: true
+  # Comandos que no pueden usar en sandbox (sin la barra, sin espacio de nombres). Ejemplo: [home, tpa, warp, back]
+  blocked-commands: []
+
+# Permisos mientras dura el sandbox (se quitan al salir). true = concede, false = niega.
+# Complementa a las restricciones: para ceder o quitar permisos de un plugin concreto.
+permissions:
+  grant: []
+  deny: []
+
+# Comandos de consola al entrar y al salir. Variables: {player}, {uuid}.
+# Ejemplo con LuckPerms: on-enter: ["lp user {player} parent add sandbox"], on-exit: ["lp user {player} parent remove sandbox"]
+commands:
+  on-enter: []
+  on-exit: []

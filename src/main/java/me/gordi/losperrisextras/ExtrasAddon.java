@@ -9,6 +9,7 @@ import me.gordi.losperrisextras.module.moderation.ModerationModule;
 import me.gordi.losperrisextras.module.playtime.PlaytimeModule;
 import me.gordi.losperrisextras.module.portal.PortalModule;
 import me.gordi.losperrisextras.module.quests.QuestsModule;
+import me.gordi.losperrisextras.module.sandbox.SandboxModule;
 import me.gordi.losperrisextras.module.seasons.SeasonsModule;
 import me.gordi.losperrisextras.module.streaks.StreaksModule;
 import me.gordi.losperrisextras.module.titles.TitlesModule;
@@ -30,7 +31,8 @@ final class ExtrasAddon implements Addon {
         this.plugin = plugin;
         this.modules = List.of(new TitlesModule(plugin), new QuestsModule(plugin), new EvolutionModule(plugin), new StreaksModule(plugin),
                 new PlaytimeModule(plugin), new SeasonsModule(plugin), new EventsModule(plugin), new HologramsModule(plugin),
-                new ModerationModule(plugin), new AlertsModule(plugin), new PortalModule(plugin), new CalendarModule(plugin));
+                new ModerationModule(plugin), new AlertsModule(plugin), new PortalModule(plugin), new CalendarModule(plugin),
+                new SandboxModule(plugin));
     }
 
     /** Registra el addon en el núcleo y, si sus interruptores ya están en config.yml del núcleo, cierra la migración. */

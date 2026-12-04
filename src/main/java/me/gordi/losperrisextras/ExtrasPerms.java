@@ -17,6 +17,13 @@ public final class ExtrasPerms {
     public static final String PORTAL_BYPASS = "losperris.extras.portal.bypass";
     public static final String CALENDAR_ADMIN = "losperris.calendar.admin";
 
+    public static final String SANDBOX_ADMIN = "losperris.sandbox.admin";
+    /** Saltan restricciones concretas del sandbox (todos en false por defecto). */
+    public static final String SANDBOX_CONTAINERS = "losperris.sandbox.containers";
+    public static final String SANDBOX_DROPITEMS = "losperris.sandbox.dropitems";
+    public static final String SANDBOX_SPAWNEGGS = "losperris.sandbox.spawneggs";
+    public static final String SANDBOX_MODS = "losperris.sandbox.mods";
+
     private ExtrasPerms() {
     }
 }

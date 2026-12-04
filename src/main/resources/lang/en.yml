@@ -56,6 +56,10 @@ help:
       usage: "/lpa calendar [list|run <id>|sync|reload]"
       desc: "Scheduled tasks"
       info: "List entries, run one manually or reload settings/calendar.yml."
+    sandbox:
+      usage: "/lpa sandbox [list|<player|@a> [on|off]|probe [on|off]|reload]"
+      desc: "Limited creative sandbox"
+      info: "Enable or remove the sandbox for a player (creative with an empty inventory and limits; the real inventory returns on exit). probe shows which inventories mods open."
     streak:
       usage: "/lpa streak"
       desc: "Your login streak"
@@ -210,6 +214,33 @@ calendar:
   reloaded: "&aCalendar reloaded (&f{number}&a entries)."
   missing: "&cEntry &f{value}&c not found."
   ran: "&aRan entry &f{value}&a."
+
+sandbox:
+  usage: "&cUsage: /lpa sandbox list | <player|@a> [on|off] | probe [on|off] | reload"
+  entered: "&a🧪 Sandbox enabled: you have limited creative mode. Your real inventory is stored and comes back when you leave."
+  left: "&e🧪 Sandbox ended. Your inventory was restored."
+  recovered: "&aA sandbox left open was closed and your inventory was restored."
+  on: "&aSandbox enabled for &f{player}&a."
+  off: "&eSandbox removed from &f{player}&e."
+  already: "&e{player} is already in the sandbox."
+  not-in: "&e{player} is not in the sandbox."
+  none: "&7Nobody is in the sandbox."
+  list-header: "&7In sandbox &8({count})&7:"
+  reloaded: "&aSandbox reloaded (&f{count}&a in sandbox)."
+  backup-failed: "&cCould not save {player}'s inventory backup; the sandbox was not enabled."
+  no-moderator: "&cNo moderator is online: the sandbox cannot be enabled (require-moderator-online)."
+  no-moderator-ended: "&e🧪 Sandbox ended: no moderator is online. Your inventory was restored."
+  probe-on: "&aProbe enabled: every inventory opened is logged (console and moderator chat)."
+  probe-off: "&eProbe disabled."
+  denied-container: "&cYou cannot open inventories or containers in the sandbox."
+  denied-item: "&cThat item is not allowed in the sandbox."
+  denied-mod: "&cMod items, blocks and entities are not allowed in the sandbox."
+  denied-egg: "&cYou cannot use spawn eggs in the sandbox."
+  denied-entity: "&cYou cannot interact with that in the sandbox."
+  denied-drop: "&cYou cannot drop items in the sandbox."
+  denied-pvp: "&cYou cannot attack players in the sandbox."
+  denied-command: "&cThat command is not allowed in the sandbox."
+  denied-world: "&cYou cannot go to world &f{world}&c in the sandbox."
 
 alerts:
   tps: "Low TPS: {value} (threshold {threshold})"
@@ -419,3 +450,6 @@ module-info:
   calendar:
     name: "Calendar"
     desc: "Run chat/Discord messages and console commands on a schedule."
+  sandbox:
+    name: "Sandbox"
+    desc: "Limited creative mode for players a moderator enables; covers mod inventories."

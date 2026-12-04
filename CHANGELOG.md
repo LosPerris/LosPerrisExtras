@@ -2,6 +2,14 @@
 
 Español: [REGISTRO_DE_CAMBIOS.md](REGISTRO_DE_CAMBIOS.md)
 
+## 1.6.0 — sandbox module
+
+### Added
+- `sandbox` module (off by default): `/lpa sandbox <player|@a> [on|off]`, `list`, `probe`, `reload`. The player gets creative mode with an empty inventory and limited permissions; the real inventory is kept in memory plus a disk backup (crash recovery) and returns untouched on exit.
+- Covers mod backpacks/chests by denying by default: only `PLAYER`/`CRAFTING`/`CREATIVE` inventories may open, and every item, block and entity outside the `minecraft` namespace is rejected (`allowed-mods` to except), plus name patterns (`deny-items`, `deny-entities`).
+- Also blocks dropping/pickup, spawn eggs, block-data items, breaking blocks with inventories, item frames/armor stands, PvP, optional blocked commands and worlds; permission grant/deny and `on-enter`/`on-exit` console commands (LuckPerms groups); `require-moderator-online`, `end-on-quit`, `restore-on-disable`; `probe` mode to discover the inventory type each mod opens.
+- Permissions: `losperris.sandbox.admin`; opt-in bypasses `losperris.sandbox.containers|dropitems|spawneggs|mods`.
+
 ## 1.5.2 — portal access control, calendar recovery
 
 ### Fixes

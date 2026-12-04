@@ -2,6 +2,14 @@
 
 English: [CHANGELOG.md](CHANGELOG.md)
 
+## 1.6.0 — módulo sandbox
+
+### Añadido
+- Módulo `sandbox` (apagado por defecto): `/lpa sandbox <jugador|@a> [on|off]`, `list`, `probe`, `reload`. El jugador pasa a creativo con inventario vacío y permisos limitados; su inventario real queda en memoria más una copia en disco (por si el servidor se cae) y vuelve intacto al salir.
+- Cubre las mochilas y baúles de mods **denegando por defecto**: solo se abren inventarios `PLAYER`/`CRAFTING`/`CREATIVE` y se rechaza todo objeto, bloque y entidad fuera del espacio de nombres `minecraft` (`allowed-mods` para exceptuar), más patrones por nombre (`deny-items`, `deny-entities`).
+- También bloquea tirar/recoger, huevos de aparición, objetos con datos de bloque, romper bloques con inventario, marcos y soportes de armadura, PvP, comandos y mundos opcionales; concede o niega permisos y ejecuta comandos de consola al entrar/salir (grupos de LuckPerms); `require-moderator-online`, `end-on-quit`, `restore-on-disable`; modo `probe` para descubrir qué inventario abre cada mod.
+- Permisos: `losperris.sandbox.admin`; saltos opcionales `losperris.sandbox.containers|dropitems|spawneggs|mods`.
+
 ## 1.5.2 — control de acceso de portales, recuperación del calendario
 
 ### Correcciones
