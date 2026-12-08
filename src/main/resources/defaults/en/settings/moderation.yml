@@ -1,7 +1,7 @@
 # LosPerrisExtras · Moderation (settings/moderation.yml)
 # Kick, warn, mute, ban and sanction history.
 # Read only when modules.moderation: true in plugins/LosPerrisExtras/config.yml. Apply changes: /lpa reload
-# Guide: {{DOCS_URL}}/en/GUIDE.md#moderation
+# Guide: {{DOCS_URL}}/en/modules/moderation.md
 
 # Sanctions kept per player (the oldest are dropped)
 history-max: 100

@@ -3,7 +3,7 @@
 # guardado y vuelve intacto al salir), con permisos limitados. Sirve para probar construcciones o sacar objetos del
 # inventario creativo sin riesgo para el mundo ni para los objetos de otros.
 # Activar: modules.sandbox: true · /lpa sandbox <jugador|@a> [on|off] · /lpa sandbox list|probe|reload
-# Guía: {{DOCS_URL}}/es/GUIA.md#sandbox
+# Guía: {{DOCS_URL}}/es/modules/sandbox.md
 
 # El sandbox solo funciona mientras haya un moderador (permiso losperris.sandbox.admin) conectado y fuera del sandbox.
 # Si el último se desconecta, todos salen del sandbox (se revisa cada 5 s).

@@ -2,6 +2,16 @@
 
 Español: [REGISTRO_DE_CAMBIOS.md](REGISTRO_DE_CAMBIOS.md)
 
+## 1.7.0 — usage-limits + custom-commands
+
+### Added
+- `usage-limits` module: reusable period quotas (SECONDLY…MONTHLY) and cooldowns, permission overrides, bypass, PlayerData persistence, admin `/lpa usagelimits`, optional intercept of other plugins' commands via `target-command`, and `UsageLimitsService` on the Bukkit ServicesManager.
+- `custom-commands` module (depends on `usage-limits`): define your own in-game commands in YAML (`run-as` console/player), check quota before run, consume only if every dispatched line succeeds.
+- Requires LosPerrisStatsAPI **1.6.2+** (milestones no longer re-award after reconnect).
+
+### Docs
+- Guide split into per-module pages under `docs/{es,en}/modules/<id>.md` (what it does / does not), short GUIA/GUIDE indexes, ES=EN parity test.
+
 ## 1.6.0 — sandbox module
 
 ### Added

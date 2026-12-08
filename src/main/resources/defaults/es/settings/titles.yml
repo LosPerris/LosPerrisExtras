@@ -1,7 +1,7 @@
 # LosPerrisExtras · Títulos (settings/titles.yml)
 # Títulos que se desbloquean y el jugador elige para mostrar.
 # Se lee solo si modules.titles: true en plugins/LosPerrisExtras/config.yml. Aplicar cambios: /lpa reload
-# Guía: {{DOCS_URL}}/es/GUIA.md#titles
+# Guía: {{DOCS_URL}}/es/modules/titles.md
 
 # Cómo se muestra; {title} = nombre del título
 format: "&8[&r{title}&8] "

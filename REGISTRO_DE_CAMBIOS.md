@@ -2,6 +2,16 @@
 
 English: [CHANGELOG.md](CHANGELOG.md)
 
+## 1.7.0 — usage-limits + custom-commands
+
+### Añadido
+- Módulo `usage-limits`: cuotas por período (SECONDLY…MONTHLY) y cooldowns, overrides por permiso, bypass, persistencia en el JSON del jugador, admin `/lpa usagelimits`, intercept opcional de comandos ajenos (`target-command`) y `UsageLimitsService` en el ServicesManager.
+- Módulo `custom-commands` (depende de `usage-limits`): comandos in-game propios en YAML (`run-as` console/player), comprueba cuota antes de ejecutar y solo consume si todas las líneas salieron bien.
+- Requiere LosPerrisStatsAPI **1.6.2+** (los hitos ya no se re-premian al reconectar).
+
+### Docs
+- Guía partida en páginas por módulo `docs/{es,en}/modules/<id>.md` (qué sí / qué no), índices GUIA/GUIDE cortos y test de paridad ES=EN.
+
 ## 1.6.0 — módulo sandbox
 
 ### Añadido

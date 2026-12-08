@@ -23,6 +23,9 @@ public final class ExtrasPerms {
     public static final String SANDBOX_DROPITEMS = "losperris.sandbox.dropitems";
     public static final String SANDBOX_SPAWNEGGS = "losperris.sandbox.spawneggs";
     public static final String SANDBOX_MODS = "losperris.sandbox.mods";
+    public static final String USAGE_LIMITS_ADMIN = "losperris.usagelimits.admin";
+    public static final String USAGE_LIMITS_BYPASS = "losperris.usagelimits.bypass";
+    public static final String CUSTOM_COMMANDS_ADMIN = "losperris.customcommands.admin";
 
     private ExtrasPerms() {
     }

@@ -1,7 +1,7 @@
 # LosPerrisExtras · Calendar (settings/calendar.yml)
 # At a given time and days: message (chat / Discord) + console commands.
 # Enable: modules.calendar: true · /lpa calendar list|run <id>|sync|reload
-# Guide: {{DOCS_URL}}/en/GUIDE.md#calendar
+# Guide: {{DOCS_URL}}/en/modules/calendar.md
 
 timezone: "system"
 tick-seconds: 30

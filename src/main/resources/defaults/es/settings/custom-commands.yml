@@ -1,0 +1,18 @@
+# LosPerrisExtras · Custom Commands (settings/custom-commands.yml)
+# Crea comandos in-game propios. Requiere modules.usage-limits: true si usa usage-limit.
+# Activar: modules.custom-commands: true · /lpa customcommands list|reload
+# Guía: {{DOCS_URL}}/es/modules/custom-commands.md
+#
+# Si otro plugin ya registra el mismo /nombre, desactívelo allí o cambie el label aquí.
+
+commands:
+  levantarme:
+    enabled: false
+    # aliases: [up]
+    permission: ""
+    usage-limit: levantarme
+    run-as: console
+    commands:
+      - "revive {player}"
+    # message-ok: "&aListo."
+    # message-fail: "&cNo se pudo ejecutar."

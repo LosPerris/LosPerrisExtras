@@ -1,7 +1,7 @@
 # LosPerrisExtras · Eventos (settings/events.yml)
 # Competiciones cortas con ranking en vivo y bossbar.
 # Se lee solo si modules.events: true en plugins/LosPerrisExtras/config.yml. Aplicar cambios: /lpa reload
-# Guía: {{DOCS_URL}}/es/GUIA.md#events
+# Guía: {{DOCS_URL}}/es/modules/events.md
 
 # Un evento es una competición corta ("más bloques rotos en
 # 1 hora"): /lpa event start <preset|estadística> [duración] [nombre], o desde la web.

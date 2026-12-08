@@ -3,7 +3,7 @@
 # is stored and comes back untouched on exit), with limited permissions. Use it to test builds or take items from the
 # creative inventory without risking the world or other players' items.
 # Enable: modules.sandbox: true · /lpa sandbox <player|@a> [on|off] · /lpa sandbox list|probe|reload
-# Guide: {{DOCS_URL}}/en/GUIDE.md#sandbox
+# Guide: {{DOCS_URL}}/en/modules/sandbox.md
 
 # The sandbox only works while a moderator (permission losperris.sandbox.admin) is online and outside the sandbox.
 # When the last one leaves, everybody exits the sandbox (checked every 5 s).

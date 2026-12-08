@@ -1,7 +1,7 @@
 # LosPerrisExtras · Playtime (settings/playtime.yml)
 # Rewards for active play time (AFK not counted).
 # Read only when modules.playtime: true in plugins/LosPerrisExtras/config.yml. Apply changes: /lpa reload
-# Guide: {{DOCS_URL}}/en/GUIDE.md#playtime
+# Guide: {{DOCS_URL}}/en/modules/playtime.md
 
 # Every how many active hours the reward is given (decimals allowed: 0.5 = 30 min)
 every-hours: 1

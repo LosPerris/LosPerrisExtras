@@ -2,7 +2,7 @@ name: LosPerrisExtras
 version: ${project.version}
 main: me.gordi.losperrisextras.LosPerrisExtras
 api-version: 1.20
-description: "Addon de LosPerrisStatsAPI: misiones, evolución, títulos, rachas, temporadas, eventos, hologramas, moderación, alertas, portales, calendario y sandbox"
+description: "Addon de LosPerrisStatsAPI: misiones, evolución, títulos, rachas, temporadas, eventos, hologramas, moderación, alertas, portales, calendario, sandbox, usage-limits y custom-commands"
 authors: [ponss]
 website: https://losperris.site
 depend: [LosPerrisStatsAPI]
@@ -31,6 +31,8 @@ permissions:
       losperris.portal.admin: true
       losperris.calendar.admin: true
       losperris.sandbox.admin: true
+      losperris.usagelimits.admin: true
+      losperris.customcommands.admin: true
   losperris.seasons.admin:
     description: /lpa season end|rename
     default: op
@@ -74,6 +76,15 @@ permissions:
     default: false
   losperris.sandbox.admin:
     description: /lpa sandbox (activar el sandbox a jugadores) / enable sandbox for players
+    default: op
+  losperris.usagelimits.admin:
+    description: /lpa usagelimits
+    default: op
+  losperris.usagelimits.bypass:
+    description: Ignora todas las cuotas y cooldowns de usage-limits
+    default: false
+  losperris.customcommands.admin:
+    description: /lpa customcommands
     default: op
   # Saltan UNA restricción concreta del sandbox. Dar solo a quien deba tenerla.
   # Each skips ONE sandbox restriction. Grant sparingly.

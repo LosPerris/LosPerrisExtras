@@ -1,7 +1,7 @@
 # LosPerrisExtras · Alerts (settings/alerts.yml)
 # TPS, memory and database alerts.
 # Read when modules.alerts: true in LosPerrisStatsAPI/config.yml. Apply: /lpa reload
-# Guide: {{DOCS_URL}}/en/GUIDE.md#alerts
+# Guide: {{DOCS_URL}}/en/modules/alerts.md
 
 cooldown-minutes: 10
 check-interval-seconds: 5

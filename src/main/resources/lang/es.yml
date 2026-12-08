@@ -60,6 +60,14 @@ help:
       usage: "/lpa sandbox [list|<jugador|@a> [on|off]|probe [on|off]|reload]"
       desc: "Sandbox creativo limitado"
       info: "Activa o quita el sandbox a un jugador (creativo con inventario vacío y límites; su inventario real vuelve al salir). probe muestra qué inventarios abren los mods."
+    usagelimits:
+      usage: "/lpa usagelimits [reload|check <jugador> <accion>|reset <jugador> <accion|all>|info <accion>]"
+      desc: "Límites de uso y cooldowns"
+      info: "Consulta o reinicia cuotas; info muestra la configuración de una acción."
+    customcommands:
+      usage: "/lpa customcommands [list|reload]"
+      desc: "Comandos propios"
+      info: "Lista o recarga los comandos definidos en settings/custom-commands.yml."
     streak:
       usage: "/lpa streak"
       desc: "Su racha de conexión"
@@ -241,6 +249,25 @@ sandbox:
   denied-pvp: "&cNo puedes atacar a jugadores en sandbox."
   denied-command: "&cEse comando no está permitido en sandbox."
   denied-world: "&cNo puedes ir al mundo &f{world}&c en sandbox."
+
+usage-limits:
+  usage: "&cUso: /lpa usagelimits reload | check <jugador> <accion> | reset <jugador> <accion|all> | info <accion>"
+  reloaded: "&aUsage limits recargado (&f{count}&a límites)."
+  unknown: "&cNo existe el límite &f{action}&c."
+  info: "&7{action}&8: &flímite &a{limit}&7 / &f{value}&7, cooldown &f{time}&7, comando ajeno &f{title}"
+  check: "&7{player} → &f{action}&7: &a{used}&7/&e{limit}&7 (quedan &a{remaining}&7), cooldown &f{time}&7 [&f{value}&7]"
+  reset: "&aReiniciado &f{action}&a de &f{player}&a."
+  reset-all: "&aReiniciados todos los límites de &f{player}&a."
+  denied-limit: "&cHas alcanzado el límite de usos de &f{action}&c (&e{used}&c/&e{limit}&c)."
+  denied-cooldown: "&cDebes esperar &e{time}&c para volver a usar &f{action}&c."
+
+custom-commands:
+  usage: "&cUso: /lpa customcommands list | reload"
+  reloaded: "&aCustom commands recargado (&f{count}&a)."
+  empty: "&7No hay comandos propios habilitados."
+  list-header: "&7Comandos propios &8({count})&7:"
+  no-permission: "&cNo puedes usar /{action}."
+  failed: "&cNo se pudo ejecutar /{action}."
 
 alerts:
   tps: "TPS bajo: {value} (umbral {threshold})"
@@ -453,3 +480,9 @@ module-info:
   sandbox:
     name: "Sandbox"
     desc: "Creativo limitado para los jugadores que active un moderador; cubre los inventarios de mods."
+  usage-limits:
+    name: "Usage Limits"
+    desc: "Cuotas y cooldowns reutilizables para comandos y acciones."
+  custom-commands:
+    name: "Custom Commands"
+    desc: "Crea comandos in-game propios con cuotas de usage-limits."

@@ -1,7 +1,7 @@
 # LosPerrisExtras · Temporadas (settings/seasons.yml)
 # Temporadas con ranking propio, premios y salón de la fama.
 # Se lee solo si modules.seasons: true en plugins/LosPerrisExtras/config.yml. Aplicar cambios: /lpa reload
-# Guía: {{DOCS_URL}}/es/GUIA.md#seasons
+# Guía: {{DOCS_URL}}/es/modules/seasons.md
 
 # monthly, weekly, <N>d (p. ej. 90d) o manual (solo con /lpa season end o desde la web)
 schedule: "monthly"

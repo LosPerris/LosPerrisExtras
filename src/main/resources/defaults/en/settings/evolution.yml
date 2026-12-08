@@ -1,7 +1,7 @@
 # LosPerrisExtras · Evolution (settings/evolution.yml)
 # Generic sample ranks (vanilla only). Replace with your theme (e.g. dinosaurs).
 # Enable: modules.evolution: true in plugins/LosPerrisStatsAPI/config.yml or /lpa modules enable evolution
-# Guide: {{DOCS_URL}}/en/GUIDE.md#evolution
+# Guide: {{DOCS_URL}}/en/modules/evolution.md
 
 settings:
   announce: true

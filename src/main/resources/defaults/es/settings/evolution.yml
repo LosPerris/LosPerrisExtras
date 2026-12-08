@@ -1,7 +1,7 @@
 # LosPerrisExtras · Evolución (settings/evolution.yml)
 # Rangos genéricos de ejemplo (vanilla). Sustitúyalos por su tema (p. ej. dinosaurios).
 # Activar: modules.evolution: true en plugins/LosPerrisStatsAPI/config.yml o /lpa modules enable evolution
-# Guía: {{DOCS_URL}}/es/GUIA.md#evolution
+# Guía: {{DOCS_URL}}/es/modules/evolution.md
 
 settings:
   announce: true

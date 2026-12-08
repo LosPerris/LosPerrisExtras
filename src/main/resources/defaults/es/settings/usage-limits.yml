@@ -1,0 +1,34 @@
+# LosPerrisExtras · Usage Limits (settings/usage-limits.yml)
+# Motor de cuotas y cooldowns. Los comandos propios van en custom-commands.yml y apuntan aquí con usage-limit.
+# Activar: modules.usage-limits: true · /lpa usagelimits check|reset|info|reload
+# Guía: {{DOCS_URL}}/es/modules/usage-limits.md
+
+timezone: "America/Costa_Rica"
+week-starts-on: MONDAY
+
+bypass-permission: losperris.usagelimits.bypass
+
+storage:
+  save-interval-seconds: 60
+
+limits:
+  # Ejemplo: cuota para el comando propio /levantarme (ver custom-commands.yml)
+  levantarme:
+    enabled: true
+    period: DAILY
+    period-amount: 1
+    limit: 2
+    cooldown: 0
+    # overrides:
+    #   - permission: losperris.usagelimits.vip
+    #     limit: 4
+    #   - permission: losperris.usagelimits.mvp
+    #     limit: 6
+
+  # Ejemplo: limitar un comando de OTRO plugin (sin crear el comando aquí)
+  # home:
+  #   enabled: true
+  #   target-command: home
+  #   period: DAILY
+  #   limit: 10
+  #   cooldown: 30s

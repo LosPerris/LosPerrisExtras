@@ -1,7 +1,7 @@
 # LosPerrisExtras · Quests (settings/quests.yml)
 # Daily and weekly quests with rewards.
 # Read only when modules.quests: true in plugins/LosPerrisExtras/config.yml. Apply changes: /lpa reload
-# Guide: {{DOCS_URL}}/en/GUIDE.md#quests
+# Guide: {{DOCS_URL}}/en/modules/quests.md
 
 settings:
   # Active quests per period, picked at random (same for the whole server). 0 = all.

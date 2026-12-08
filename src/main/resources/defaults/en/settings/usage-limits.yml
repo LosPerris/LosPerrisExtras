@@ -1,0 +1,34 @@
+# LosPerrisExtras · Usage Limits (settings/usage-limits.yml)
+# Quota and cooldown engine. Your own commands live in custom-commands.yml and point here with usage-limit.
+# Enable: modules.usage-limits: true · /lpa usagelimits check|reset|info|reload
+# Guide: {{DOCS_URL}}/en/modules/usage-limits.md
+
+timezone: "America/Costa_Rica"
+week-starts-on: MONDAY
+
+bypass-permission: losperris.usagelimits.bypass
+
+storage:
+  save-interval-seconds: 60
+
+limits:
+  # Example: quota for the custom /levantarme command (see custom-commands.yml)
+  levantarme:
+    enabled: true
+    period: DAILY
+    period-amount: 1
+    limit: 2
+    cooldown: 0
+    # overrides:
+    #   - permission: losperris.usagelimits.vip
+    #     limit: 4
+    #   - permission: losperris.usagelimits.mvp
+    #     limit: 6
+
+  # Example: limit another plugin's command (without creating it here)
+  # home:
+  #   enabled: true
+  #   target-command: home
+  #   period: DAILY
+  #   limit: 10
+  #   cooldown: 30s

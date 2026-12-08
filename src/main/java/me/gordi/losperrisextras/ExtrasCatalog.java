@@ -34,6 +34,8 @@ public final class ExtrasCatalog implements CatalogView {
         mod("portal", STAFF, List.of("portal"), List.of(ExtrasPerms.PORTAL_ADMIN), null);
         mod("calendar", STAFF, List.of("calendar"), List.of(ExtrasPerms.CALENDAR_ADMIN), null);
         mod("sandbox", STAFF, List.of("sandbox"), List.of(ExtrasPerms.SANDBOX_ADMIN), null);
+        mod("usage-limits", STAFF, List.of("usagelimits"), List.of(ExtrasPerms.USAGE_LIMITS_ADMIN), null);
+        mod("custom-commands", STAFF, List.of("customcommands"), List.of(ExtrasPerms.CUSTOM_COMMANDS_ADMIN), "usage-limits");
 
         help("quests", "quests", null, false, "/lpa quests");
         help("evolution", "evolution", null, false, "/lpa evolucion");
@@ -53,6 +55,8 @@ public final class ExtrasCatalog implements CatalogView {
         help("portal", "portal", ExtrasPerms.PORTAL_ADMIN, true, "/lpa portal ");
         help("calendar", "calendar", ExtrasPerms.CALENDAR_ADMIN, true, "/lpa calendar ");
         help("sandbox", "sandbox", ExtrasPerms.SANDBOX_ADMIN, true, "/lpa sandbox ");
+        help("usagelimits", "usage-limits", ExtrasPerms.USAGE_LIMITS_ADMIN, true, "/lpa usagelimits ");
+        help("customcommands", "custom-commands", ExtrasPerms.CUSTOM_COMMANDS_ADMIN, true, "/lpa customcommands ");
     }
 
     public static final ExtrasCatalog INSTANCE = new ExtrasCatalog();

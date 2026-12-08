@@ -6,7 +6,7 @@
 #   1. Enciende el portal del spawn (con permiso de admin) y /lpa portal create spawn
 #   2. Enciende el del Nether y /lpa portal create nether_hub
 #   3. /lpa portal link spawn nether_hub
-# Guía: {{DOCS_URL}}/es/GUIA.md#portal
+# Guía: {{DOCS_URL}}/es/modules/portal.md
 
 # Impide encender portales no autorizados (sílex / fuego).
 block-creation: true

@@ -6,7 +6,7 @@
 #   1. Light the spawn portal (with admin permission) and /lpa portal create spawn
 #   2. Light the Nether one and /lpa portal create nether_hub
 #   3. /lpa portal link spawn nether_hub
-# Guide: {{DOCS_URL}}/en/GUIDE.md#portal
+# Guide: {{DOCS_URL}}/en/modules/portal.md
 
 # Block lighting unauthorized portals (flint / fire).
 block-creation: true

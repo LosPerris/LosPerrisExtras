@@ -4,6 +4,7 @@ import me.gordi.losperrisextras.module.evolution.EvolutionModule;
 import me.gordi.losperrisextras.module.quests.QuestsModule;
 import me.gordi.losperrisextras.module.streaks.StreaksModule;
 import me.gordi.losperrisextras.module.titles.TitlesModule;
+import me.gordi.losperrisextras.module.usagelimits.UsageLimitsModule;
 import me.gordi.mineapi.MineAPI;
 import me.gordi.mineapi.api.LosPerrisApi;
 import me.gordi.mineapi.core.command.CommandRouter;
@@ -51,7 +52,9 @@ public final class LosPerrisExtras extends JavaPlugin implements ModuleHost {
      * Placeholders de lang propios del addon (status de rachas/tiempo/alertas). El núcleo solo conoce los suyos;
      * sin esta lista el arranque avisa «variable desconocida» aunque el mensaje funcione.
      */
-    static final Set<String> EXTRA_LANG_VARS = Set.of("best", "next", "tps", "memory", "db");
+    static final Set<String> EXTRA_LANG_VARS = Set.of(
+            "best", "next", "tps", "memory", "db",
+            "action", "remaining", "limit", "used", "time", "reset-time");
 
     /** Clave de lang → palabra que debe contener su texto actual (si no, el archivo es de una versión anterior). */
     static final java.util.Map<String, String> HELP_MARKERS = java.util.Map.of(
@@ -71,7 +74,8 @@ public final class LosPerrisExtras extends JavaPlugin implements ModuleHost {
 
     /** Claves que estos módulos guardan en el JSON del jugador y la web no debe mostrar en bruto. */
     private static final String[] DATA_KEYS = {
-            QuestsModule.DATA_KEY, EvolutionModule.DATA_KEY, StreaksModule.LAST_DAY, TitlesModule.OWNED_KEY, TitlesModule.ACTIVE_KEY};
+            QuestsModule.DATA_KEY, EvolutionModule.DATA_KEY, StreaksModule.LAST_DAY, TitlesModule.OWNED_KEY, TitlesModule.ACTIVE_KEY,
+            UsageLimitsModule.DATA_KEY};
 
     private MineAPI core;
     private LosPerrisApi api;

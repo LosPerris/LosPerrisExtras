@@ -60,6 +60,14 @@ help:
       usage: "/lpa sandbox [list|<player|@a> [on|off]|probe [on|off]|reload]"
       desc: "Limited creative sandbox"
       info: "Enable or remove the sandbox for a player (creative with an empty inventory and limits; the real inventory returns on exit). probe shows which inventories mods open."
+    usagelimits:
+      usage: "/lpa usagelimits [reload|check <player> <action>|reset <player> <action|all>|info <action>]"
+      desc: "Usage limits and cooldowns"
+      info: "Check or reset quotas; info shows the configuration of an action."
+    customcommands:
+      usage: "/lpa customcommands [list|reload]"
+      desc: "Custom commands"
+      info: "List or reload commands defined in settings/custom-commands.yml."
     streak:
       usage: "/lpa streak"
       desc: "Your login streak"
@@ -241,6 +249,25 @@ sandbox:
   denied-pvp: "&cYou cannot attack players in the sandbox."
   denied-command: "&cThat command is not allowed in the sandbox."
   denied-world: "&cYou cannot go to world &f{world}&c in the sandbox."
+
+usage-limits:
+  usage: "&cUsage: /lpa usagelimits reload | check <player> <action> | reset <player> <action|all> | info <action>"
+  reloaded: "&aUsage limits reloaded (&f{count}&a limits)."
+  unknown: "&cUnknown limit &f{action}&c."
+  info: "&7{action}&8: &flimit &a{limit}&7 / &f{value}&7, cooldown &f{time}&7, external command &f{title}"
+  check: "&7{player} → &f{action}&7: &a{used}&7/&e{limit}&7 (&a{remaining}&7 left), cooldown &f{time}&7 [&f{value}&7]"
+  reset: "&aReset &f{action}&a for &f{player}&a."
+  reset-all: "&aReset all limits for &f{player}&a."
+  denied-limit: "&cYou have reached the usage limit for &f{action}&c (&e{used}&c/&e{limit}&c)."
+  denied-cooldown: "&cYou must wait &e{time}&c before using &f{action}&c again."
+
+custom-commands:
+  usage: "&cUsage: /lpa customcommands list | reload"
+  reloaded: "&aCustom commands reloaded (&f{count}&a)."
+  empty: "&7No custom commands enabled."
+  list-header: "&7Custom commands &8({count})&7:"
+  no-permission: "&cYou cannot use /{action}."
+  failed: "&cCould not run /{action}."
 
 alerts:
   tps: "Low TPS: {value} (threshold {threshold})"
@@ -453,3 +480,9 @@ module-info:
   sandbox:
     name: "Sandbox"
     desc: "Limited creative mode for players a moderator enables; covers mod inventories."
+  usage-limits:
+    name: "Usage Limits"
+    desc: "Reusable quotas and cooldowns for commands and actions."
+  custom-commands:
+    name: "Custom Commands"
+    desc: "Create your own in-game commands with usage-limits quotas."

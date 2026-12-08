@@ -6,7 +6,7 @@
 
     <groupId>me.gordi</groupId>
     <artifactId>LosPerrisExtras</artifactId>
-    <version>1.6.0</version>
+    <version>1.7.0</version>
     <packaging>jar</packaging>
 
     <name>LosPerrisExtras</name>
@@ -43,7 +43,7 @@
         <dependency>
             <groupId>me.gordi</groupId>
             <artifactId>LosPerrisStatsAPI</artifactId>
-            <version>1.6.1</version>
+            <version>1.6.2</version>
             <scope>provided</scope>
         </dependency>
         <dependency>

@@ -1,7 +1,7 @@
 # LosPerrisExtras · Titles (settings/titles.yml)
 # Titles players unlock and choose to show.
 # Read only when modules.titles: true in plugins/LosPerrisExtras/config.yml. Apply changes: /lpa reload
-# Guide: {{DOCS_URL}}/en/GUIDE.md#titles
+# Guide: {{DOCS_URL}}/en/modules/titles.md
 
 # How it is shown; {title} = title name
 format: "&8[&r{title}&8] "

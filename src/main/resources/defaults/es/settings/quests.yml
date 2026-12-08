@@ -1,7 +1,7 @@
 # LosPerrisExtras · Misiones (settings/quests.yml)
 # Misiones diarias y semanales con recompensas.
 # Se lee solo si modules.quests: true en plugins/LosPerrisExtras/config.yml. Aplicar cambios: /lpa reload
-# Guía: {{DOCS_URL}}/es/GUIA.md#quests
+# Guía: {{DOCS_URL}}/es/modules/quests.md
 
 settings:
   # Misiones activas por periodo, elegidas al azar (iguales para todo el servidor). 0 = todas.

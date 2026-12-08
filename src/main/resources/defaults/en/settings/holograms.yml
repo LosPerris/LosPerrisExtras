@@ -1,7 +1,7 @@
 # LosPerrisExtras · Holograms (settings/holograms.yml)
 # Ranking holograms (DecentHolograms or FancyHolograms).
 # Read only when modules.holograms: true in plugins/LosPerrisExtras/config.yml. Apply changes: /lpa reload
-# Guide: {{DOCS_URL}}/en/GUIDE.md#holograms
+# Guide: {{DOCS_URL}}/en/modules/holograms.md
 
 # auto, decentholograms, fancyholograms or none
 provider: "auto"
